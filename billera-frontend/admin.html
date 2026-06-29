@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiTekEra — Billing & Accounting Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --brand-navy: #0A0E1A;
+    --brand-dark: #0F1422;
+    --brand-card: #141928;
+    --brand-card2: #1A2035;
+    --brand-border: rgba(139,92,246,0.18);
+    --brand-border2: rgba(139,92,246,0.30);
+    --brand-purple: #7C3AED;
+    --brand-purple-light: #A78BFA;
+    --brand-purple-glow: rgba(124,58,237,0.15);
+    --brand-cyan: #06B6D4;
+    --brand-cyan-light: #67E8F9;
+    --brand-cyan-glow: rgba(6,182,212,0.12);
+    --brand-text: #F1F5F9;
+    --brand-muted: #94A3B8;
+    --brand-muted2: #64748B;
+    --brand-success: #10B981;
+    --brand-warning: #F59E0B;
+    --brand-danger: #EF4444;
+    --brand-info: #3B82F6;
+    --sidebar-w: 240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--brand-navy);color:var(--brand-text);min-height:100vh;display:flex;flex-direction:column}
+  a{text-decoration:none;color:inherit}
+  /* LAYOUT */
+  .app-shell{display:flex;flex:1;min-height:0}
+  /* SIDEBAR */
+  .sidebar{width:var(--sidebar-w);background:var(--brand-dark);border-right:1px solid var(--brand-border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100}
+  .sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid var(--brand-border);display:flex;align-items:center;gap:10px}
+  .logo-mark{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;background:#fff}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;background:linear-gradient(90deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .logo-sub{font-size:10px;color:var(--brand-muted);margin-top:1px}
+  .context-bar{padding:12px 16px;border-bottom:1px solid var(--brand-border);background:rgba(124,58,237,0.06)}
+  .ctx-label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-muted2);margin-bottom:5px}
+  .ctx-select{width:100%;background:var(--brand-card);border:1px solid var(--brand-border2);border-radius:8px;color:var(--brand-text);padding:7px 10px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;margin-bottom:6px}
+  .ctx-select:focus{outline:none;border-color:var(--brand-purple)}
+  .sidebar-nav{flex:1;padding:12px 0;overflow-y:auto}
+  .nav-section{padding:0 12px;margin-bottom:4px}
+  .nav-section-label{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--brand-muted2);padding:8px 8px 4px;font-weight:600}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13px;color:var(--brand-muted);cursor:pointer;transition:all .15s;margin-bottom:1px;position:relative}
+  .nav-item:hover{background:rgba(139,92,246,0.1);color:var(--brand-text)}
+  .nav-item.active{background:linear-gradient(90deg,rgba(124,58,237,0.22),rgba(6,182,212,0.08));color:var(--brand-purple-light);border-right:2px solid var(--brand-purple)}
+  .nav-item .ti{font-size:16px;flex-shrink:0}
+  .nav-badge{margin-left:auto;background:var(--brand-danger);color:#fff;font-size:10px;padding:1px 6px;border-radius:20px;font-weight:600}
+  .sidebar-footer{padding:16px;border-top:1px solid var(--brand-border)}
+  .user-chip{display:flex;align-items:center;gap:10px;padding:10px;background:var(--brand-card);border-radius:10px;border:1px solid var(--brand-border)}
+  .user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+  .user-name{font-size:12px;font-weight:500}
+  .user-role{font-size:10px;color:var(--brand-muted)}
+  /* MAIN */
+  .main-content{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+  .topbar{background:var(--brand-dark);border-bottom:1px solid var(--brand-border);padding:0 28px;height:60px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+  .topbar-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;flex:1}
+  .topbar-search{flex:1;max-width:340px;position:relative}
+  .topbar-search input{width:100%;background:var(--brand-card);border:1px solid var(--brand-border);border-radius:8px;padding:8px 12px 8px 36px;color:var(--brand-text);font-size:13px;font-family:'Inter',sans-serif}
+  .topbar-search input::placeholder{color:var(--brand-muted2)}
+  .topbar-search input:focus{outline:none;border-color:var(--brand-purple)}
+  .topbar-search .ti{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--brand-muted2);font-size:15px}
+  .topbar-actions{display:flex;align-items:center;gap:8px}
+  .icon-btn{width:36px;height:36px;border-radius:8px;background:var(--brand-card);border:1px solid var(--brand-border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--brand-muted);transition:all .15s;position:relative}
+  .icon-btn:hover{border-color:var(--brand-purple);color:var(--brand-purple-light)}
+  .notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--brand-danger);border-radius:50%;border:1.5px solid var(--brand-dark)}
+  .page-content{padding:24px 28px;flex:1}
+  /* DASHBOARD */
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .page-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+  .page-sub{font-size:13px;color:var(--brand-muted);margin-top:3px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:'Inter',sans-serif}
+  .btn-primary{background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff}
+  .btn-primary:hover{background:linear-gradient(135deg,#8B5CF6,#7C3AED)}
+  .btn-outline{background:transparent;color:var(--brand-purple-light);border:1px solid var(--brand-border2)}
+  .btn-outline:hover{background:var(--brand-purple-glow)}
+  .btn-cyan{background:linear-gradient(135deg,#06B6D4,#0891B2);color:#fff}
+  .btn-cyan:hover{background:linear-gradient(135deg,#22D3EE,#06B6D4)}
+  /* KPI CARDS */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+  .kpi-card{background:var(--brand-card);border:1px solid var(--brand-border);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;transition:border-color .2s}
+  .kpi-card:hover{border-color:var(--brand-border2)}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+  .kpi-card.purple::before{background:linear-gradient(90deg,#7C3AED,#A78BFA)}
+  .kpi-card.cyan::before{background:linear-gradient(90deg,#06B6D4,#67E8F9)}
+  .kpi-card.green::before{background:linear-gradient(90deg,#10B981,#34D399)}
+  .kpi-card.amber::before{background:linear-gradient(90deg,#F59E0B,#FCD34D)}
+  .kpi-card.red::before{background:linear-gradient(90deg,#EF4444,#F87171)}
+  .kpi-card.blue::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+  .kpi-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+  .kpi-icon.purple{background:rgba(124,58,237,0.15);color:var(--brand-purple-light)}
+  .kpi-icon.cyan{background:rgba(6,182,212,0.12);color:var(--brand-cyan)}
+  .kpi-icon.green{background:rgba(16,185,129,0.12);color:var(--brand-success)}
+  .kpi-icon.amber{background:rgba(245,158,11,0.12);color:var(--brand-warning)}
+  .kpi-icon.red{background:rgba(239,68,68,0.12);color:var(--brand-danger)}
+  .kpi-icon.blue{background:rgba(59,130,246,0.12);color:var(--brand-info)}
+  .kpi-label{font-size:11px;color:var(--brand-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;font-weight:500}
+  .kpi-value{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--brand-text)}
+  .kpi-sub{font-size:11px;color:var(--brand-muted);margin-top:5px}
+  .kpi-trend{display:inline-flex;align-items:center;gap:3px;font-size:11px;margin-top:5px;padding:2px 7px;border-radius:20px;font-weight:500}
+  .kpi-trend.up{background:rgba(16,185,129,0.12);color:var(--brand-success)}
+  .kpi-trend.down{background:rgba(239,68,68,0.12);color:var(--brand-danger)}
+  /* GRID LAYOUT */
+  .dashboard-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-bottom:24px}
+  /* CARDS */
+  .card{background:var(--brand-card);border:1px solid var(--brand-border);border-radius:14px;overflow:hidden}
+  .card-header{padding:16px 20px;border-bottom:1px solid var(--brand-border);display:flex;align-items:center;justify-content:space-between}
+  .card-title{font-size:14px;font-weight:600;color:var(--brand-text)}
+  .card-body{padding:16px 20px}
+  /* TABLE */
+  .data-table{width:100%;border-collapse:collapse}
+  .data-table th{font-size:11px;color:var(--brand-muted2);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;text-align:left;font-weight:500;border-bottom:1px solid var(--brand-border)}
+  .data-table td{padding:11px 12px;font-size:13px;border-bottom:1px solid rgba(139,92,246,0.06);vertical-align:middle}
+  .data-table tr:last-child td{border-bottom:none}
+  .data-table tr:hover td{background:rgba(139,92,246,0.04)}
+  .status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+  .status-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}
+  .badge-paid{background:rgba(16,185,129,0.12);color:#34D399}
+  .badge-draft{background:rgba(148,163,184,0.12);color:#94A3B8}
+  .badge-sent{background:rgba(59,130,246,0.12);color:#60A5FA}
+  .badge-overdue{background:rgba(239,68,68,0.12);color:#F87171}
+  .badge-partial{background:rgba(245,158,11,0.12);color:#FCD34D}
+  .badge-cancelled{background:rgba(100,116,139,0.12);color:#64748B}
+  .party-avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(6,182,212,0.2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--brand-purple-light)}
+  .party-cell{display:flex;align-items:center;gap:10px}
+  .party-name{font-size:13px;font-weight:500}
+  .party-gstin{font-size:11px;color:var(--brand-muted)}
+  /* PROGRESS */
+  .progress-bar{height:4px;background:rgba(139,92,246,0.1);border-radius:4px;overflow:hidden;margin-top:6px}
+  .progress-fill{height:100%;border-radius:4px}
+  /* MINI CHARTS via inline SVG */
+  .sparkline-wrap{display:flex;align-items:flex-end;gap:3px;height:32px;margin-top:8px}
+  .spark-bar{border-radius:2px 2px 0 0;min-width:6px;transition:opacity .2s}
+  .spark-bar:hover{opacity:.7}
+  /* SIDE WIDGETS */
+  .quick-stats{display:flex;flex-direction:column;gap:12px}
+  .qs-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--brand-card2);border-radius:10px;border:1px solid var(--brand-border)}
+  .qs-left{display:flex;align-items:center;gap:10px}
+  .qs-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .qs-label{font-size:12px;font-weight:500}
+  .qs-sub{font-size:10px;color:var(--brand-muted)}
+  .qs-value{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}
+  /* AGEING */
+  .ageing-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .ageing-label{width:60px;font-size:11px;color:var(--brand-muted);flex-shrink:0}
+  .ageing-bar-wrap{flex:1;height:6px;background:rgba(139,92,246,0.08);border-radius:4px;overflow:hidden}
+  .ageing-bar{height:100%;border-radius:4px}
+  .ageing-val{width:72px;text-align:right;font-size:12px;font-weight:500;flex-shrink:0}
+  /* TABS */
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--brand-border);margin-bottom:0}
+  .tab{padding:12px 18px;font-size:13px;cursor:pointer;color:var(--brand-muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;font-weight:500}
+  .tab.active{color:var(--brand-purple-light);border-bottom-color:var(--brand-purple)}
+  .tab:hover{color:var(--brand-text)}
+  /* TAB PAGES */
+  .tab-page{display:none}
+  .tab-page.active{display:block}
+  /* FORM */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .form-group{display:flex;flex-direction:column;gap:5px}
+  .form-label{font-size:12px;color:var(--brand-muted);font-weight:500}
+  .form-input{background:var(--brand-card2);border:1px solid var(--brand-border);border-radius:8px;padding:9px 12px;color:var(--brand-text);font-size:13px;font-family:'Inter',sans-serif;transition:border-color .15s}
+  .form-input:focus{outline:none;border-color:var(--brand-purple)}
+  .form-input::placeholder{color:var(--brand-muted2)}
+  select.form-input option{background:var(--brand-card);color:var(--brand-text)}
+  .invoice-items-table{width:100%;border-collapse:collapse;margin-bottom:12px}
+  .invoice-items-table th{font-size:11px;color:var(--brand-muted2);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;background:var(--brand-card2);text-align:left}
+  .invoice-items-table td{padding:8px 10px;border-bottom:1px solid var(--brand-border);font-size:13px}
+  .invoice-items-table td input{background:var(--brand-card2);border:1px solid var(--brand-border);color:var(--brand-text);font-size:13px;font-family:'Inter',sans-serif;width:100%;padding:5px 7px;border-radius:5px}
+  .invoice-items-table td input:focus{outline:none;border-color:var(--brand-purple)}
+  .invoice-items-table td input::placeholder{color:var(--brand-muted2)}
+  .tax-summary{background:var(--brand-card2);border:1px solid var(--brand-border);border-radius:10px;padding:14px 16px}
+  .tax-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+  .tax-row.total{border-top:1px solid var(--brand-border);padding-top:10px;margin-top:6px;font-weight:600;font-size:15px;color:var(--brand-purple-light)}
+  /* INVENTORY */
+  .stock-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(139,92,246,0.06)}
+  .stock-item:last-child{border-bottom:none}
+  .stock-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+  .stock-name{font-size:13px;font-weight:500}
+  .stock-sku{font-size:11px;color:var(--brand-muted)}
+  .stock-qty{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;margin-left:auto;flex-shrink:0}
+  .stock-low{color:var(--brand-danger)}
+  .stock-ok{color:var(--brand-success)}
+  /* GST */
+  .gst-tile{background:var(--brand-card2);border:1px solid var(--brand-border);border-radius:12px;padding:16px;text-align:center}
+  .gst-tile .ti{font-size:28px;margin-bottom:8px;display:block}
+  .gst-tile-label{font-size:12px;color:var(--brand-muted);margin-bottom:6px}
+  .gst-tile-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+  .filing-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(139,92,246,0.06)}
+  .filing-row:last-child{border-bottom:none}
+  .filing-type{font-size:13px;font-weight:500;flex:1}
+  .filing-period{font-size:12px;color:var(--brand-muted);flex:1}
+  /* ROLES */
+  .role-card{background:var(--brand-card2);border:1px solid var(--brand-border);border-radius:12px;padding:16px}
+  .role-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .role-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .role-name{font-size:14px;font-weight:600}
+  .role-desc{font-size:11px;color:var(--brand-muted)}
+  .perm-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .perm-chip{font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(124,58,237,0.12);color:var(--brand-purple-light);border:1px solid rgba(124,58,237,0.2)}
+  /* NOTIFICATION */
+  .notif-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(139,92,246,0.06)}
+  .notif-item:last-child{border-bottom:none}
+  .notif-dot-icon{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+  .notif-text{font-size:13px;line-height:1.5}
+  .notif-time{font-size:11px;color:var(--brand-muted);margin-top:3px}
+  /* FOOTER */
+  footer{background:var(--brand-dark);border-top:1px solid var(--brand-border);padding:32px 40px 24px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:28px}
+  .footer-brand .logo-text{font-size:20px;display:block;margin-bottom:8px}
+  .footer-brand p{font-size:13px;color:var(--brand-muted);line-height:1.7;max-width:280px}
+  .footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-muted2);margin-bottom:12px;font-weight:600}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .footer-col ul li a{font-size:13px;color:var(--brand-muted);transition:color .15s}
+  .footer-col ul li a:hover{color:var(--brand-purple-light)}
+  .footer-bottom{border-top:1px solid var(--brand-border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .footer-copy{font-size:12px;color:var(--brand-muted2)}
+  .footer-powered{font-size:12px;color:var(--brand-muted);display:flex;align-items:center;gap:6px}
+  .footer-powered a{color:var(--brand-cyan);font-weight:500;transition:color .15s}
+  .footer-powered a:hover{color:var(--brand-cyan-light)}
+  .footer-contact{font-size:12px;color:var(--brand-muted);display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .footer-contact span{display:flex;align-items:center;gap:5px}
+  .footer-contact .ti{font-size:13px;color:var(--brand-purple-light)}
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px;height:4px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.3);border-radius:4px}
+  /* HIDDEN sections */
+  .section{display:none}
+  .section.active{display:block}
+  /* CHIP */
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid}
+  .chip-purple{background:rgba(124,58,237,0.12);color:var(--brand-purple-light);border-color:rgba(124,58,237,0.25)}
+  .chip-cyan{background:rgba(6,182,212,0.1);color:var(--brand-cyan);border-color:rgba(6,182,212,0.25)}
+  .chip-green{background:rgba(16,185,129,0.1);color:var(--brand-success);border-color:rgba(16,185,129,0.25)}
+  /* AMOUNT */
+  .amount{font-family:'Space Grotesk',sans-serif;font-weight:600}
+  .amount-sm{font-size:13px}
+  .amount-md{font-size:15px}
+  .amount-red{color:var(--brand-danger)}
+  .amount-green{color:var(--brand-success)}
+  /* DIVIDER */
+  .divider{height:1px;background:var(--brand-border);margin:16px 0}
+  /* EMPTY STATE */
+  .empty-state{text-align:center;padding:40px 20px;color:var(--brand-muted)}
+  .empty-state .ti{font-size:40px;display:block;margin-bottom:12px;opacity:.4}
+  .empty-state p{font-size:13px}
+  /* ACTION ROW */
+  .action-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+  .filter-row{display:flex;gap:8px;align-items:center}
+  .search-input{background:var(--brand-card);border:1px solid var(--brand-border);border-radius:8px;padding:8px 12px 8px 34px;color:var(--brand-text);font-size:13px;font-family:'Inter',sans-serif;width:220px;position:relative}
+  .search-wrap{position:relative}
+  .search-wrap .ti{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--brand-muted2);font-size:14px;pointer-events:none}
+  .select-sm{background:var(--brand-card);border:1px solid var(--brand-border);border-radius:8px;padding:8px 10px;color:var(--brand-text);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer}
+  /* TWO COLUMN CONTENT */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .gst-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark"><img src="data:image/jpeg;base64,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" alt="DigiTekEra logo"></div>
+    <div>
+      <div class="logo-text">DigiTekEra</div>
+      <div class="logo-sub">Billing & Accounting</div>
+    </div>
+  </div>
+
+  <div class="context-bar">
+    <div class="ctx-label">Branch</div>
+    <select class="ctx-select" id="branchSel">
+      <option>Main Branch — Chennai</option>
+      <option>South Branch — Madurai</option>
+      <option>North Branch — Coimbatore</option>
+    </select>
+    <div class="ctx-label">Financial Year</div>
+    <select class="ctx-select" id="fySel">
+      <option>2026–2027 (Active)</option>
+      <option>2025–2026</option>
+      <option>2024–2025</option>
+    </select>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-item active" onclick="showSection('dashboard')">
+        <i class="ti ti-layout-dashboard"></i> Dashboard
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Setup</div>
+      <div class="nav-item" onclick="showSection('setup')">
+        <i class="ti ti-building-store"></i> Business Setup
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Invoicing</div>
+      <div class="nav-item" onclick="showSection('invoices')">
+        <i class="ti ti-file-invoice"></i> Sale Invoices
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" onclick="showSection('purchase')">
+        <i class="ti ti-file-import"></i> Purchase Invoices
+      </div>
+      <div class="nav-item" onclick="showSection('create_invoice')">
+        <i class="ti ti-file-plus"></i> New Invoice
+      </div>
+      <div class="nav-item" onclick="showSection('estimates')">
+        <i class="ti ti-file-text"></i> Estimates
+      </div>
+      <div class="nav-item" onclick="showSection('orders')">
+        <i class="ti ti-shopping-cart"></i> Orders
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Inventory</div>
+      <div class="nav-item" onclick="showSection('inventory')">
+        <i class="ti ti-box"></i> Items & Stock
+      </div>
+      <div class="nav-item" onclick="showSection('warehouses')">
+        <i class="ti ti-building-warehouse"></i> Warehouses
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Parties</div>
+      <div class="nav-item" onclick="showSection('parties')">
+        <i class="ti ti-users"></i> Customers & Vendors
+      </div>
+      <div class="nav-item" onclick="showSection('ledger')">
+        <i class="ti ti-book"></i> Party Ledger
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Finance</div>
+      <div class="nav-item" onclick="showSection('payments')">
+        <i class="ti ti-cash"></i> Payments
+      </div>
+      <div class="nav-item" onclick="showSection('expenses')">
+        <i class="ti ti-receipt"></i> Expenses
+      </div>
+      <div class="nav-item" onclick="showSection('finance')">
+        <i class="ti ti-chart-pie"></i> Reports & P&L
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">GST & Compliance</div>
+      <div class="nav-item" onclick="showSection('gst')">
+        <i class="ti ti-calculator"></i> GST Reports
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Admin</div>
+      <div class="nav-item" onclick="showSection('roles')">
+        <i class="ti ti-shield-check"></i> Roles & Permissions
+      </div>
+      <div class="nav-item" onclick="showSection('audit')">
+        <i class="ti ti-activity"></i> Audit Logs
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-chip">
+      <div class="user-avatar" id="userAvatar">SA</div>
+      <div>
+        <div class="user-name" id="userFullName">Loading…</div>
+        <div class="user-role" id="userRoleLabel"></div>
+      </div>
+      <i class="ti ti-settings" style="margin-left:auto;color:var(--brand-muted);font-size:15px;cursor:pointer"></i>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-search">
+      <i class="ti ti-search"></i>
+      <input type="text" placeholder="Search invoices, parties, items…">
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" title="Notifications">
+        <i class="ti ti-bell"></i>
+        <span class="notif-dot"></span>
+      </div>
+      <div class="icon-btn" title="Help"><i class="ti ti-help-circle"></i></div>
+      <div class="icon-btn" title="Settings"><i class="ti ti-settings"></i></div>
+      <button class="btn btn-primary" onclick="showSection('create_invoice')">
+        <i class="ti ti-plus"></i> New Invoice
+      </button>
+      <a href="#" id="logoutBtn" class="icon-btn" title="Logout" style="color:var(--brand-muted)"><i class="ti ti-logout"></i></a>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- DASHBOARD -->
+    <div id="sec-dashboard" class="section active">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Good morning 👋</div>
+          <div class="page-sub">Main Branch — Chennai &nbsp;·&nbsp; FY 2026–2027 &nbsp;·&nbsp; Wednesday, June 10 2026</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-download"></i> Export</button>
+          <button class="btn btn-primary"><i class="ti ti-refresh"></i> Refresh</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card purple">
+          <div class="kpi-icon purple"><i class="ti ti-chart-bar"></i></div>
+          <div class="kpi-label">Total Sales (This Month)</div>
+          <div class="kpi-value">₹12,84,500</div>
+          <div class="kpi-trend up"><i class="ti ti-trending-up" style="font-size:11px"></i> +18.4% vs last month</div>
+        </div>
+        <div class="kpi-card cyan">
+          <div class="kpi-icon cyan"><i class="ti ti-clock"></i></div>
+          <div class="kpi-label">Outstanding Receivables</div>
+          <div class="kpi-value">₹4,32,000</div>
+          <div class="kpi-sub">12 invoices overdue</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon green"><i class="ti ti-cash"></i></div>
+          <div class="kpi-label">Collections Today</div>
+          <div class="kpi-value">₹85,200</div>
+          <div class="kpi-trend up"><i class="ti ti-trending-up" style="font-size:11px"></i> +6 payments</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-icon amber"><i class="ti ti-building-bank"></i></div>
+          <div class="kpi-label">Cash + Bank Balance</div>
+          <div class="kpi-value">₹9,18,640</div>
+          <div class="kpi-sub">3 accounts</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-icon red"><i class="ti ti-alert-triangle"></i></div>
+          <div class="kpi-label">GST Due (Jun 2026)</div>
+          <div class="kpi-value">₹1,24,380</div>
+          <div class="kpi-sub">GSTR-3B due Jul 20</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-icon blue"><i class="ti ti-packages"></i></div>
+          <div class="kpi-label">Low Stock Items</div>
+          <div class="kpi-value">7 Items</div>
+          <div class="kpi-sub">Below reorder level</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- RECENT INVOICES -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-file-invoice" style="font-size:15px;margin-right:7px;color:var(--brand-purple-light)"></i>Recent Invoices</div>
+            <button class="btn btn-outline" style="padding:5px 12px;font-size:12px" onclick="showSection('invoices')">View All</button>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Party</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:var(--brand-cyan);font-size:12px;font-family:monospace">INV-2026-089</td>
+                  <td><div class="party-cell"><div class="party-avatar">AR</div><div><div class="party-name">Arjun Retail Co.</div><div class="party-gstin">33AAPCA1234C1Z5</div></div></div></td>
+                  <td style="font-size:12px;color:var(--brand-muted)">10 Jun 2026</td>
+                  <td><span class="amount amount-sm">₹42,360</span></td>
+                  <td><span class="status-badge badge-paid">Paid</span></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--brand-cyan);font-size:12px;font-family:monospace">INV-2026-088</td>
+                  <td><div class="party-cell"><div class="party-avatar">MN</div><div><div class="party-name">Maya Novelties</div><div class="party-gstin">33BCDEF5678G1Z2</div></div></div></td>
+                  <td style="font-size:12px;color:var(--brand-muted)">09 Jun 2026</td>
+                  <td><span class="amount amount-sm">₹18,000</span></td>
+                  <td><span class="status-badge badge-partial">Partial</span></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--brand-cyan);font-size:12px;font-family:monospace">INV-2026-087</td>
+                  <td><div class="party-cell"><div class="party-avatar">SK</div><div><div class="party-name">SkyTech Pvt Ltd</div><div class="party-gstin">29XYZST9000K1Z9</div></div></div></td>
+                  <td style="font-size:12px;color:var(--brand-muted)">07 Jun 2026</td>
+                  <td><span class="amount amount-sm">₹1,20,500</span></td>
+                  <td><span class="status-badge badge-overdue">Overdue</span></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--brand-cyan);font-size:12px;font-family:monospace">INV-2026-086</td>
+                  <td><div class="party-cell"><div class="party-avatar">BM</div><div><div class="party-name">Blue Moon Traders</div><div class="party-gstin">33BLUEM1234A1ZB</div></div></div></td>
+                  <td style="font-size:12px;color:var(--brand-muted)">06 Jun 2026</td>
+                  <td><span class="amount amount-sm">₹65,200</span></td>
+                  <td><span class="status-badge badge-sent">Sent</span></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--brand-cyan);font-size:12px;font-family:monospace">INV-2026-085</td>
+                  <td><div class="party-cell"><div class="party-avatar">PR</div><div><div class="party-name">Prime Resources</div><div class="party-gstin">33PRIME5566B1Z3</div></div></div></td>
+                  <td style="font-size:12px;color:var(--brand-muted)">04 Jun 2026</td>
+                  <td><span class="amount amount-sm">₹8,850</span></td>
+                  <td><span class="status-badge badge-draft">Draft</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SIDE WIDGETS -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <!-- AGEING -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-hourglass" style="font-size:15px;margin-right:7px;color:var(--brand-amber,#F59E0B)"></i>Receivables Ageing</div>
+            </div>
+            <div class="card-body">
+              <div class="ageing-row">
+                <div class="ageing-label">0–30 days</div>
+                <div class="ageing-bar-wrap"><div class="ageing-bar" style="width:72%;background:var(--brand-success)"></div></div>
+                <div class="ageing-val amount-sm amount-green">₹1,84,000</div>
+              </div>
+              <div class="ageing-row">
+                <div class="ageing-label">31–60 days</div>
+                <div class="ageing-bar-wrap"><div class="ageing-bar" style="width:45%;background:var(--brand-warning)"></div></div>
+                <div class="ageing-val amount-sm" style="color:var(--brand-warning)">₹1,10,000</div>
+              </div>
+              <div class="ageing-row">
+                <div class="ageing-label">61–90 days</div>
+                <div class="ageing-bar-wrap"><div class="ageing-bar" style="width:28%;background:#F97316"></div></div>
+                <div class="ageing-val amount-sm" style="color:#F97316">₹72,000</div>
+              </div>
+              <div class="ageing-row">
+                <div class="ageing-label">90+ days</div>
+                <div class="ageing-bar-wrap"><div class="ageing-bar" style="width:26%;background:var(--brand-danger)"></div></div>
+                <div class="ageing-val amount-sm amount-red">₹66,000</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Quick Actions</div>
+            </div>
+            <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px">
+              <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:12px" onclick="showSection('create_invoice')"><i class="ti ti-plus"></i> New Invoice</button>
+              <button class="btn btn-cyan" style="width:100%;justify-content:center;font-size:12px" id="btnRecordPaymentDash"><i class="ti ti-cash"></i> Record Payment</button>
+              <button class="btn btn-outline" style="width:100%;justify-content:center;font-size:12px" onclick="showSection('parties')"><i class="ti ti-user-plus"></i> Add Party</button>
+              <button class="btn btn-outline" style="width:100%;justify-content:center;font-size:12px" onclick="showSection('gst')"><i class="ti ti-file-report"></i> GST Reports</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SALES CHART PLACEHOLDER -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <div class="card-title"><i class="ti ti-chart-line" style="font-size:15px;margin-right:7px;color:var(--brand-cyan)"></i>Monthly Sales — FY 2026–2027</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="chip chip-purple">Sales</span>
+            <span class="chip chip-cyan">Collections</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="flex:1;display:flex;align-items:flex-end;gap:2px;width:100%"><div style="height:60%;background:linear-gradient(180deg,#7C3AED,#5B21B6);border-radius:3px 3px 0 0;flex:1;opacity:.9"></div><div style="height:45%;background:linear-gradient(180deg,#06B6D4,#0891B2);border-radius:3px 3px 0 0;flex:1;opacity:.9"></div></div><div style="font-size:9px;color:var(--brand-muted)">Apr</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="flex:1;display:flex;align-items:flex-end;gap:2px;width:100%"><div style="height:72%;background:linear-gradient(180deg,#7C3AED,#5B21B6);border-radius:3px 3px 0 0;flex:1;opacity:.9"></div><div style="height:58%;background:linear-gradient(180deg,#06B6D4,#0891B2);border-radius:3px 3px 0 0;flex:1;opacity:.9"></div></div><div style="font-size:9px;color:var(--brand-muted)">May</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="flex:1;display:flex;align-items:flex-end;gap:2px;width:100%"><div style="height:88%;background:linear-gradient(180deg,#8B5CF6,#7C3AED);border-radius:3px 3px 0 0;flex:1"></div><div style="height:70%;background:linear-gradient(180deg,#22D3EE,#06B6D4);border-radius:3px 3px 0 0;flex:1"></div></div><div style="font-size:9px;color:var(--brand-purple-light);font-weight:600">Jun</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="flex:1;display:flex;align-items:flex-end;gap:2px;width:100%"><div style="height:30%;background:linear-gradient(180deg,#7C3AED,#5B21B6);border-radius:3px 3px 0 0;flex:1;opacity:.4"></div><div style="height:20%;background:linear-gradient(180deg,#06B6D4,#0891B2);border-radius:3px 3px 0 0;flex:1;opacity:.4"></div></div><div style="font-size:9px;color:var(--brand-muted)">Jul</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="flex:1;display:flex;align-items:flex-end;gap:2px;width:100%"><div style="height:18%;background:linear-gradient(180deg,#7C3AED,#5B21B6);border-radius:3px 3px 0 0;flex:1;opacity:.3"></div><div style="height:10%;background:linear-gradient(180deg,#06B6D4,#0891B2);border-radius:3px 3px 0 0;flex:1;opacity:.3"></div></div><div style="font-size:9px;color:var(--brand-muted)">Aug</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="flex:1;display:flex;align-items:flex-end;gap:2px;width:100%"><div style="height:8%;background:linear-gradient(180deg,#7C3AED,#5B21B6);border-radius:3px 3px 0 0;flex:1;opacity:.2"></div><div style="height:5%;background:linear-gradient(180deg,#06B6D4,#0891B2);border-radius:3px 3px 0 0;flex:1;opacity:.2"></div></div><div style="font-size:9px;color:var(--brand-muted)">Sep–Mar</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--brand-muted);text-align:center;margin-top:4px">Projected months shown at reduced opacity</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVOICES -->
+    <div id="sec-invoices" class="section">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Sale Invoices</div>
+          <div class="page-sub">Main Branch · FY 2026–2027</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-download"></i> Export CSV</button>
+          <button class="btn btn-primary" onclick="showSection('create_invoice')"><i class="ti ti-plus"></i> New Invoice</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <div class="filter-row">
+          <div class="search-wrap">
+            <i class="ti ti-search"></i>
+            <input class="search-input" type="text" placeholder="Search invoices…">
+          </div>
+          <select class="select-sm">
+            <option>All Status</option>
+            <option>Draft</option>
+            <option>Sent</option>
+            <option>Partially Paid</option>
+            <option>Paid</option>
+            <option>Overdue</option>
+            <option>Cancelled</option>
+          </select>
+          <select class="select-sm">
+            <option>All Dates</option>
+            <option>This Month</option>
+            <option>Last Month</option>
+            <option>Custom Range</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:12px">
+          <div style="text-align:center"><div style="font-size:11px;color:var(--brand-muted)">Total</div><div class="amount amount-md">₹28,46,120</div></div>
+          <div style="text-align:center"><div style="font-size:11px;color:var(--brand-muted)">Paid</div><div class="amount amount-md amount-green">₹24,14,120</div></div>
+          <div style="text-align:center"><div style="font-size:11px;color:var(--brand-danger)">Outstanding</div><div class="amount amount-md amount-red">₹4,32,000</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Party</th>
+              <th>Invoice Date</th>
+              <th>Due Date</th>
+              <th>Amount</th>
+              <th>Paid</th>
+              <th>Outstanding</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">INV-2026-089</td><td><div class="party-cell"><div class="party-avatar">AR</div><div class="party-name">Arjun Retail Co.</div></div></td><td style="font-size:12px;color:var(--brand-muted)">10 Jun 26</td><td style="font-size:12px;color:var(--brand-muted)">25 Jun 26</td><td class="amount amount-sm">₹42,360</td><td class="amount amount-sm amount-green">₹42,360</td><td class="amount amount-sm">₹0</td><td><span class="status-badge badge-paid">Paid</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-download"></i></button></div></td></tr>
+            <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">INV-2026-088</td><td><div class="party-cell"><div class="party-avatar">MN</div><div class="party-name">Maya Novelties</div></div></td><td style="font-size:12px;color:var(--brand-muted)">09 Jun 26</td><td style="font-size:12px;color:var(--brand-muted)">24 Jun 26</td><td class="amount amount-sm">₹18,000</td><td class="amount amount-sm amount-green">₹9,000</td><td class="amount amount-sm amount-red">₹9,000</td><td><span class="status-badge badge-partial">Partial</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button><button class="btn btn-cyan" style="padding:4px 8px;font-size:11px"><i class="ti ti-cash"></i></button></div></td></tr>
+            <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">INV-2026-087</td><td><div class="party-cell"><div class="party-avatar">SK</div><div class="party-name">SkyTech Pvt Ltd</div></div></td><td style="font-size:12px;color:var(--brand-muted)">07 Jun 26</td><td style="font-size:12px;color:var(--brand-danger)">03 Jun 26 ⚠</td><td class="amount amount-sm">₹1,20,500</td><td class="amount amount-sm amount-green">₹0</td><td class="amount amount-sm amount-red">₹1,20,500</td><td><span class="status-badge badge-overdue">Overdue</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button><button class="btn btn-outline" style="padding:4px 8px;font-size:11px;color:var(--brand-warning)"><i class="ti ti-send"></i></button></div></td></tr>
+            <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">INV-2026-086</td><td><div class="party-cell"><div class="party-avatar">BM</div><div class="party-name">Blue Moon Traders</div></div></td><td style="font-size:12px;color:var(--brand-muted)">06 Jun 26</td><td style="font-size:12px;color:var(--brand-muted)">21 Jun 26</td><td class="amount amount-sm">₹65,200</td><td class="amount amount-sm amount-green">₹0</td><td class="amount amount-sm amount-red">₹65,200</td><td><span class="status-badge badge-sent">Sent</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button><button class="btn btn-cyan" style="padding:4px 8px;font-size:11px"><i class="ti ti-cash"></i></button></div></td></tr>
+            <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">INV-2026-085</td><td><div class="party-cell"><div class="party-avatar">PR</div><div class="party-name">Prime Resources</div></div></td><td style="font-size:12px;color:var(--brand-muted)">04 Jun 26</td><td style="font-size:12px;color:var(--brand-muted)">19 Jun 26</td><td class="amount amount-sm">₹8,850</td><td class="amount amount-sm amount-green">₹0</td><td class="amount amount-sm amount-red">₹8,850</td><td><span class="status-badge badge-draft">Draft</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-edit"></i></button><button class="btn btn-primary" style="padding:4px 8px;font-size:11px"><i class="ti ti-send"></i></button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CREATE INVOICE -->
+    <div id="sec-create_invoice" class="section">
+      <div class="page-header">
+        <div>
+          <div class="page-title">New Sale Invoice</div>
+          <div class="page-sub">GST-compliant invoice · CGST/SGST auto-calculated</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-device-floppy"></i> Save Draft</button>
+          <button class="btn btn-primary"><i class="ti ti-send"></i> Save & Send</button>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Invoice Details</div></div>
+          <div class="card-body">
+            <div class="form-grid" style="margin-bottom:12px">
+              <div class="form-group">
+                <label class="form-label">Invoice Number</label>
+                <input class="form-input" type="text" value="INV-2026-090" readonly style="color:var(--brand-muted)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Invoice Date</label>
+                <input class="form-input" type="date" value="2026-06-10" id="invInvoiceDate">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Due Date</label>
+                <input class="form-input" type="date" value="2026-06-25" id="invDueDate">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Mode</label>
+                <select class="form-input" id="invPaymentMode">
+                  <option value="credit">Credit (Outstanding)</option>
+                  <option value="cash">Cash</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                  <option value="upi">UPI</option>
+                  <option value="cheque">Cheque</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bill To (Customer)</label>
+              <select class="form-input" id="invPartySelect">
+                <option value="">— Select Customer —</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">GST & Supply Details</div></div>
+          <div class="card-body">
+            <div class="form-grid" style="margin-bottom:12px">
+              <div class="form-group">
+                <label class="form-label">Invoice Type</label>
+                <select class="form-input" id="invType">
+                  <option value="b2b">B2B (Registered)</option>
+                  <option value="b2c_large">B2C Large</option>
+                  <option value="b2c_small">B2C Small</option>
+                  <option value="export">Export</option>
+                  <option value="nil_rated">Nil Rated</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Place of Supply</label>
+                <select class="form-input" id="invPlaceOfSupply">
+                  <option value="33">33 — Tamil Nadu (Intra-state)</option>
+                  <option value="27">27 — Maharashtra (Inter-state)</option>
+                  <option value="07">07 — Delhi</option>
+                  <option value="29">29 — Karnataka</option>
+                </select>
+              </div>
+            </div>
+            <div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--brand-cyan)">
+              <i class="ti ti-info-circle" style="margin-right:6px"></i>
+              <strong>Intra-state supply</strong> — CGST + SGST will be applied (9% + 9% for 18% GST items)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEMS -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header">
+          <div class="card-title">Line Items</div>
+          <button class="btn btn-outline" style="padding:5px 12px;font-size:12px" id="btnAddLineItem"><i class="ti ti-plus"></i> Add Item</button>
+        </div>
+        <div class="card-body" style="padding:0 0 16px">
+          <table class="invoice-items-table">
+            <thead>
+              <tr>
+                <th style="width:30%">Item / Description</th>
+                <th>HSN/SAC</th>
+                <th>Qty</th>
+                <th>Unit</th>
+                <th>Rate (₹)</th>
+                <th>Disc %</th>
+                <th>GST %</th>
+                <th>Amount (₹)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="invoiceItems">
+              <tr>
+                <td><input placeholder="Add item or description…" style="width:100%;color:var(--brand-muted2)" list="billera-items-datalist"></td>
+                <td><input style="width:80px"></td>
+                <td><input style="width:50px"></td>
+                <td><input style="width:45px"></td>
+                <td><input style="width:70px"></td>
+                <td><input style="width:40px"></td>
+                <td><input style="width:40px"></td>
+                <td style="color:var(--brand-muted)">—</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAX SUMMARY -->
+      <div style="display:flex;justify-content:flex-end">
+        <div class="tax-summary" style="width:340px">
+          <div class="tax-row"><span style="color:var(--brand-muted)">Subtotal</span><span class="amount amount-sm">₹21,800</span></div>
+          <div class="tax-row"><span style="color:var(--brand-muted)">Discount</span><span class="amount amount-sm amount-red">-₹425</span></div>
+          <div class="tax-row"><span style="color:var(--brand-muted)">Taxable Amount</span><span class="amount amount-sm">₹21,375</span></div>
+          <div class="tax-row"><span style="color:var(--brand-muted)">CGST (9%)</span><span class="amount amount-sm">₹1,924</span></div>
+          <div class="tax-row"><span style="color:var(--brand-muted)">SGST (9%)</span><span class="amount amount-sm">₹1,924</span></div>
+          <div class="tax-row"><span style="color:var(--brand-muted)">IGST</span><span class="amount amount-sm" style="color:var(--brand-muted2)">—</span></div>
+          <div class="tax-row"><span style="color:var(--brand-muted)">Round Off</span><span class="amount amount-sm">+₹0.23</span></div>
+          <div class="tax-row total"><span>Total Amount</span><span class="amount" style="font-size:18px;color:var(--brand-purple-light)">₹25,223</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div id="sec-inventory" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Items & Stock</div><div class="page-sub">Main Branch · All Warehouses</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-upload"></i> Import CSV</button>
+          <button class="btn btn-primary" id="btnAddItem"><i class="ti ti-plus"></i> Add Item</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom:20px">
+        <div class="kpi-card purple"><div class="kpi-icon purple"><i class="ti ti-packages"></i></div><div class="kpi-label">Total Items</div><div class="kpi-value">284</div></div>
+        <div class="kpi-card red"><div class="kpi-icon red"><i class="ti ti-alert-triangle"></i></div><div class="kpi-label">Low Stock</div><div class="kpi-value">7 Items</div></div>
+        <div class="kpi-card cyan"><div class="kpi-icon cyan"><i class="ti ti-building-warehouse"></i></div><div class="kpi-label">Warehouses</div><div class="kpi-value">3 Active</div></div>
+        <div class="kpi-card green"><div class="kpi-icon green"><i class="ti ti-currency-rupee"></i></div><div class="kpi-label">Stock Value</div><div class="kpi-value">₹48,20,000</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Item List</div>
+          <div style="display:flex;gap:8px">
+            <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" type="text" placeholder="Search by name/SKU…"></div>
+            <select class="select-sm"><option>All Categories</option><option>Electronics</option><option>Furniture</option><option>Stationery</option></select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="stock-item" style="padding:12px 20px">
+            <div class="stock-icon" style="background:rgba(124,58,237,0.15);color:var(--brand-purple-light)"><i class="ti ti-device-laptop"></i></div>
+            <div><div class="stock-name">Laptop Stand Pro</div><div class="stock-sku">SKU: LS-001 · HSN 73269099 · 18% GST</div></div>
+            <div style="margin-left:auto;text-align:right">
+              <div class="stock-qty stock-ok">142 Nos</div>
+              <div style="font-size:10px;color:var(--brand-muted)">Reorder: 50</div>
+            </div>
+          </div>
+          <div class="stock-item" style="padding:12px 20px">
+            <div class="stock-icon" style="background:rgba(6,182,212,0.1);color:var(--brand-cyan)"><i class="ti ti-mouse"></i></div>
+            <div><div class="stock-name">Wireless Mouse</div><div class="stock-sku">SKU: WM-024 · HSN 84716090 · 18% GST</div></div>
+            <div style="margin-left:auto;text-align:right">
+              <div class="stock-qty stock-low">8 Nos ⚠</div>
+              <div style="font-size:10px;color:var(--brand-muted)">Reorder: 25</div>
+            </div>
+          </div>
+          <div class="stock-item" style="padding:12px 20px">
+            <div class="stock-icon" style="background:rgba(16,185,129,0.1);color:var(--brand-success)"><i class="ti ti-keyboard"></i></div>
+            <div><div class="stock-name">Mechanical Keyboard</div><div class="stock-sku">SKU: KB-012 · HSN 84716010 · 18% GST</div></div>
+            <div style="margin-left:auto;text-align:right">
+              <div class="stock-qty stock-ok">67 Nos</div>
+              <div style="font-size:10px;color:var(--brand-muted)">Reorder: 20</div>
+            </div>
+          </div>
+          <div class="stock-item" style="padding:12px 20px">
+            <div class="stock-icon" style="background:rgba(245,158,11,0.1);color:var(--brand-warning)"><i class="ti ti-printer"></i></div>
+            <div><div class="stock-name">Inkjet Printer Cartridge</div><div class="stock-sku">SKU: PC-088 · HSN 84439959 · 12% GST</div></div>
+            <div style="margin-left:auto;text-align:right">
+              <div class="stock-qty stock-low">3 Nos ⚠</div>
+              <div style="font-size:10px;color:var(--brand-muted)">Reorder: 15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTIES -->
+    <div id="sec-parties" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Customers & Vendors</div><div class="page-sub">All parties · Main Branch</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-upload"></i> Import</button>
+          <button class="btn btn-primary" id="btnAddParty"><i class="ti ti-user-plus"></i> Add Party</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tabs" style="padding:0 20px">
+          <div class="tab active" onclick="switchTab(this,'ptab-customers')">Customers (48)</div>
+          <div class="tab" onclick="switchTab(this,'ptab-vendors')">Vendors (12)</div>
+          <div class="tab" onclick="switchTab(this,'ptab-families')">Families (6)</div>
+        </div>
+        <div id="ptab-customers" class="tab-page active" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Party</th><th>GSTIN</th><th>Mobile</th><th>Credit Limit</th><th>Outstanding</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="party-cell"><div class="party-avatar">AR</div><div><div class="party-name">Arjun Retail Co.</div><div class="party-gstin">Chennai, TN</div></div></div></td><td style="font-family:monospace;font-size:11px;color:var(--brand-muted)">33AAPCA1234C1Z5</td><td style="font-size:12px;color:var(--brand-muted)">+91 98400 12345</td><td class="amount amount-sm">₹2,00,000</td><td class="amount amount-sm amount-green">₹0</td><td><span class="chip chip-green"><i class="ti ti-check" style="font-size:10px"></i> Active</span></td></tr>
+              <tr><td><div class="party-cell"><div class="party-avatar">MN</div><div><div class="party-name">Maya Novelties</div><div class="party-gstin">Coimbatore, TN</div></div></div></td><td style="font-family:monospace;font-size:11px;color:var(--brand-muted)">33BCDEF5678G1Z2</td><td style="font-size:12px;color:var(--brand-muted)">+91 98765 43210</td><td class="amount amount-sm">₹50,000</td><td class="amount amount-sm amount-red">₹9,000</td><td><span class="chip chip-green"><i class="ti ti-check" style="font-size:10px"></i> Active</span></td></tr>
+              <tr><td><div class="party-cell"><div class="party-avatar">SK</div><div><div class="party-name">SkyTech Pvt Ltd</div><div class="party-gstin">Bengaluru, KA</div></div></div></td><td style="font-family:monospace;font-size:11px;color:var(--brand-muted)">29XYZST9000K1Z9</td><td style="font-size:12px;color:var(--brand-muted)">+91 80044 55677</td><td class="amount amount-sm">₹5,00,000</td><td class="amount amount-sm amount-red">₹1,20,500</td><td><span class="chip chip-green"><i class="ti ti-check" style="font-size:10px"></i> Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="ptab-vendors" class="tab-page" style="padding:20px">
+          <div class="empty-state"><i class="ti ti-building-store"></i><p>Vendors listed here. Click <strong>Add Party</strong> to add vendors.</p></div>
+        </div>
+        <div id="ptab-families" class="tab-page" style="padding:20px">
+          <div class="empty-state"><i class="ti ti-users-group"></i><p>Link related parties as a family for bulk communication and group discounts.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div id="sec-finance" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Finance Reports</div><div class="page-sub">FY 2026–2027 · Main Branch</div></div>
+        <button class="btn btn-outline"><i class="ti ti-download"></i> Export PDF</button>
+      </div>
+      <div class="three-col" style="margin-bottom:20px">
+        <div class="kpi-card purple"><div class="kpi-icon purple"><i class="ti ti-trending-up"></i></div><div class="kpi-label">Gross Revenue</div><div class="kpi-value">₹28,46,120</div><div class="kpi-trend up">+22% YoY</div></div>
+        <div class="kpi-card cyan"><div class="kpi-icon cyan"><i class="ti ti-trending-down"></i></div><div class="kpi-label">Total Expenses</div><div class="kpi-value">₹8,20,400</div><div class="kpi-trend down">+8% YoY</div></div>
+        <div class="kpi-card green"><div class="kpi-icon green"><i class="ti ti-chart-pie"></i></div><div class="kpi-label">Gross Profit</div><div class="kpi-value">₹20,25,720</div><div class="kpi-trend up">71.2% margin</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Profit & Loss Summary</div></div>
+          <div class="card-body">
+            <div class="tax-row"><span style="color:var(--brand-muted)">Sales Revenue</span><span class="amount amount-sm">₹28,46,120</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Less: COGS</span><span class="amount amount-sm amount-red">-₹8,20,400</span></div>
+            <div class="divider"></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Gross Profit</span><span class="amount amount-sm amount-green">₹20,25,720</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Operating Expenses</span><span class="amount amount-sm amount-red">-₹4,10,200</span></div>
+            <div class="divider"></div>
+            <div class="tax-row total"><span>Net Profit</span><span class="amount" style="font-size:16px;color:var(--brand-success)">₹16,15,520</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Bank Accounts</div></div>
+          <div class="card-body">
+            <div class="qs-item" style="margin-bottom:10px">
+              <div class="qs-left"><div class="qs-icon" style="background:rgba(124,58,237,0.12);color:var(--brand-purple-light)"><i class="ti ti-building-bank"></i></div><div><div class="qs-label">HDFC Current A/c</div><div class="qs-sub">...4521 · HDFC0001234</div></div></div>
+              <div class="qs-value amount-green">₹6,42,100</div>
+            </div>
+            <div class="qs-item" style="margin-bottom:10px">
+              <div class="qs-left"><div class="qs-icon" style="background:rgba(6,182,212,0.1);color:var(--brand-cyan)"><i class="ti ti-building-bank"></i></div><div><div class="qs-label">ICICI Savings A/c</div><div class="qs-sub">...8820 · ICIC0005678</div></div></div>
+              <div class="qs-value amount-green">₹2,41,540</div>
+            </div>
+            <div class="qs-item">
+              <div class="qs-left"><div class="qs-icon" style="background:rgba(16,185,129,0.1);color:var(--brand-success)"><i class="ti ti-wallet"></i></div><div><div class="qs-label">Cash in Hand</div><div class="qs-sub">Main Branch Counter</div></div></div>
+              <div class="qs-value amount-green">₹35,000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GST -->
+    <div id="sec-gst" class="section">
+      <div class="page-header">
+        <div><div class="page-title">GST Reports & Filing</div><div class="page-sub">GSTIN: 33ABCDE1234F1Z5 · Tamil Nadu · Monthly</div></div>
+        <button class="btn btn-cyan"><i class="ti ti-file-export"></i> Export JSON</button>
+      </div>
+      <div class="gst-grid">
+        <div class="gst-tile"><i class="ti ti-file-text" style="color:var(--brand-purple-light)"></i><div class="gst-tile-label">GSTR-1 (Sales)</div><div class="gst-tile-val">₹24,14,120</div><div style="margin-top:6px"><span class="status-badge badge-sent" style="font-size:10px">Prepared</span></div></div>
+        <div class="gst-tile"><i class="ti ti-calculator" style="color:var(--brand-cyan)"></i><div class="gst-tile-label">Output GST</div><div class="gst-tile-val">₹2,86,380</div><div style="margin-top:6px"><span class="chip chip-cyan" style="font-size:10px">CGST+SGST</span></div></div>
+        <div class="gst-tile"><i class="ti ti-receipt" style="color:var(--brand-success)"></i><div class="gst-tile-label">ITC (Input)</div><div class="gst-tile-val">₹1,62,000</div><div style="margin-top:6px"><span class="chip chip-green" style="font-size:10px">Eligible</span></div></div>
+        <div class="gst-tile"><i class="ti ti-cash" style="color:var(--brand-danger)"></i><div class="gst-tile-label">Net GST Payable</div><div class="gst-tile-val" style="color:var(--brand-danger)">₹1,24,380</div><div style="margin-top:6px"><span class="status-badge badge-overdue" style="font-size:10px">Due Jul 20</span></div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Filing Status — FY 2026–2027</div></div>
+          <div class="card-body" style="padding:0 20px">
+            <div class="filing-row"><div class="filing-type">GSTR-1</div><div class="filing-period">Apr 2026</div><span class="status-badge badge-paid" style="font-size:11px">Filed</span></div>
+            <div class="filing-row"><div class="filing-type">GSTR-3B</div><div class="filing-period">Apr 2026</div><span class="status-badge badge-paid" style="font-size:11px">Filed</span></div>
+            <div class="filing-row"><div class="filing-type">GSTR-1</div><div class="filing-period">May 2026</div><span class="status-badge badge-paid" style="font-size:11px">Filed</span></div>
+            <div class="filing-row"><div class="filing-type">GSTR-3B</div><div class="filing-period">May 2026</div><span class="status-badge badge-paid" style="font-size:11px">Filed</span></div>
+            <div class="filing-row"><div class="filing-type">GSTR-1</div><div class="filing-period">Jun 2026</div><span class="status-badge badge-partial" style="font-size:11px">Prepared</span></div>
+            <div class="filing-row"><div class="filing-type">GSTR-3B</div><div class="filing-period">Jun 2026</div><span class="status-badge badge-draft" style="font-size:11px">Pending</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">GST Categorisation</div></div>
+          <div class="card-body">
+            <div class="tax-row"><span style="color:var(--brand-muted)">B2B (Registered)</span><span class="amount amount-sm">₹18,42,000</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">B2C Large (> ₹2.5L)</span><span class="amount amount-sm">₹3,20,000</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">B2C Small</span><span class="amount amount-sm">₹2,52,120</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Export (Zero-rated)</span><span class="amount amount-sm">₹0</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Nil / Exempt</span><span class="amount amount-sm">₹0</span></div>
+            <div class="divider"></div>
+            <div class="tax-row total"><span>Total Turnover</span><span class="amount" style="font-size:16px">₹24,14,120</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLES -->
+    <div id="sec-roles" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Roles & Permissions</div><div class="page-sub">Backend-enforced RBAC · Module-level access control</div></div>
+        <button class="btn btn-outline"><i class="ti ti-user-plus"></i> Add User</button>
+      </div>
+      <div class="three-col">
+        <div class="role-card">
+          <div class="role-header"><div class="role-icon" style="background:rgba(124,58,237,0.15);color:var(--brand-purple-light)"><i class="ti ti-crown"></i></div><div><div class="role-name">Super Admin</div><div class="role-desc">All branches · All modules</div></div></div>
+          <div class="perm-list">
+            <span class="perm-chip">invoices.all</span><span class="perm-chip">finance.all</span><span class="perm-chip">gst.all</span><span class="perm-chip">users.manage</span><span class="perm-chip">audit.view</span><span class="perm-chip">backup.all</span>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header"><div class="role-icon" style="background:rgba(6,182,212,0.1);color:var(--brand-cyan)"><i class="ti ti-building"></i></div><div><div class="role-name">Branch Admin</div><div class="role-desc">Assigned branch only</div></div></div>
+          <div class="perm-list">
+            <span class="perm-chip">invoices.create</span><span class="perm-chip">inventory.all</span><span class="perm-chip">finance.reports</span><span class="perm-chip">parties.all</span>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header"><div class="role-icon" style="background:rgba(16,185,129,0.1);color:var(--brand-success)"><i class="ti ti-calculator"></i></div><div><div class="role-name">Accountant</div><div class="role-desc">Finance & GST module</div></div></div>
+          <div class="perm-list">
+            <span class="perm-chip">invoices.view</span><span class="perm-chip">payments.all</span><span class="perm-chip">gst.export</span><span class="perm-chip">journal.entry</span>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header"><div class="role-icon" style="background:rgba(245,158,11,0.1);color:var(--brand-warning)"><i class="ti ti-box"></i></div><div><div class="role-name">Inventory Manager</div><div class="role-desc">Stock & items only</div></div></div>
+          <div class="perm-list">
+            <span class="perm-chip">inventory.all</span><span class="perm-chip">invoices.view</span><span class="perm-chip">stock.adjust</span>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header"><div class="role-icon" style="background:rgba(59,130,246,0.1);color:var(--brand-info)"><i class="ti ti-device-mobile"></i></div><div><div class="role-name">Sales Staff</div><div class="role-desc">Create invoices only</div></div></div>
+          <div class="perm-list">
+            <span class="perm-chip">invoices.create</span><span class="perm-chip">estimates.create</span><span class="perm-chip">parties.view</span>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-header"><div class="role-icon" style="background:rgba(148,163,184,0.1);color:var(--brand-muted)"><i class="ti ti-eye"></i></div><div><div class="role-name">Viewer</div><div class="role-desc">Read-only access</div></div></div>
+          <div class="perm-list">
+            <span class="perm-chip">dashboard.view</span><span class="perm-chip">reports.view</span><span class="perm-chip">invoices.view</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT -->
+    <div id="sec-audit" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Audit Logs</div><div class="page-sub">All critical operations tracked with before/after values</div></div>
+        <button class="btn btn-outline"><i class="ti ti-download"></i> Export</button>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding:0 20px">
+          <div class="notif-item">
+            <div class="notif-dot-icon" style="background:var(--brand-danger)"></div>
+            <div><div class="notif-text"><strong>Invoice Cancelled</strong> — INV-2026-082 cancelled by <span style="color:var(--brand-purple-light)">admin@main</span>. GST reversal applied.</div><div class="notif-time">Today 14:32 · IP 49.206.X.X · Chrome 126</div></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot-icon" style="background:var(--brand-success)"></div>
+            <div><div class="notif-text"><strong>Payment Recorded</strong> — ₹42,360 received from Arjun Retail Co. Receipt <span style="color:var(--brand-cyan)">RCP-2026-089</span> generated.</div><div class="notif-time">Today 11:18 · IP 49.206.X.X</div></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot-icon" style="background:var(--brand-warning)"></div>
+            <div><div class="notif-text"><strong>Stock Adjusted</strong> — Wireless Mouse: 15 → 8 units. Reason: Damaged in transit. By <span style="color:var(--brand-purple-light)">inventory@main</span>.</div><div class="notif-time">Today 09:45 · IP 49.206.X.X</div></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot-icon" style="background:var(--brand-info)"></div>
+            <div><div class="notif-text"><strong>User Role Changed</strong> — accounts@main assigned <em>Accountant</em> role (was: Sales Staff). Changed by Super Admin.</div><div class="notif-time">Yesterday 17:04</div></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot-icon" style="background:var(--brand-purple-light)"></div>
+            <div><div class="notif-text"><strong>GST JSON Exported</strong> — GSTR-1 May 2026 exported by <span style="color:var(--brand-purple-light)">accounts@main</span>.</div><div class="notif-time">Yesterday 16:20</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETUP, PURCHASE, ESTIMATES, ORDERS, WAREHOUSES, LEDGER, PAYMENTS, EXPENSES stubs -->
+    <div id="sec-setup" class="section">
+      <div class="page-header"><div><div class="page-title">Business Setup</div><div class="page-sub">Branches · Financial Years · Items · Tax Slabs · GST Settings</div></div></div>
+      <div class="two-col">
+        <div class="card"><div class="card-header"><div class="card-title">Branch Details — Main Branch</div></div><div class="card-body"><div class="form-grid"><div class="form-group"><label class="form-label">Branch Name</label><input class="form-input" value="Main Branch — Chennai"></div><div class="form-group"><label class="form-label">GSTIN</label><input class="form-input" value="33ABCDE1234F1Z5"></div><div class="form-group"><label class="form-label">Manager</label><input class="form-input" value="Rajesh Kumar"></div><div class="form-group"><label class="form-label">Phone</label><input class="form-input" value="+91 44 2345 6789"></div><div class="form-group" style="grid-column:1/-1"><label class="form-label">Address</label><input class="form-input" value="No. 12, Anna Salai, Chennai — 600002, Tamil Nadu"></div></div><div style="margin-top:16px;display:flex;justify-content:flex-end"><button class="btn btn-primary">Save Branch</button></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">GST Configuration</div></div><div class="card-body"><div class="form-grid"><div class="form-group"><label class="form-label">Registration Type</label><select class="form-input"><option>Regular</option><option>Composition</option><option>Unregistered</option></select></div><div class="form-group"><label class="form-label">Filing Frequency</label><select class="form-input"><option>Monthly</option><option>Quarterly (QRMP)</option></select></div><div class="form-group"><label class="form-label">Annual Turnover (INR)</label><input class="form-input" value="2,84,61,200"></div><div class="form-group"><label class="form-label">E-Invoice</label><select class="form-input"><option>Enabled (Turnover > 5Cr)</option><option>Disabled</option></select></div></div></div></div>
+      </div>
+    </div>
+    <!-- PURCHASE INVOICES -->
+    <div id="sec-purchase" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Purchase Invoices</div><div class="page-sub">Vendor bills · ITC tracking · Main Branch · FY 2026–2027</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-download"></i> Export</button>
+          <button class="btn btn-primary" id="btnNewPurchase"><i class="ti ti-plus"></i> New Purchase</button>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:20px">
+        <div class="kpi-card purple"><div class="kpi-icon purple"><i class="ti ti-file-import"></i></div><div class="kpi-label">Total Purchases (Month)</div><div class="kpi-value" id="purKpiTotal">—</div></div>
+        <div class="kpi-card cyan"><div class="kpi-icon cyan"><i class="ti ti-receipt-tax"></i></div><div class="kpi-label">ITC Eligible</div><div class="kpi-value" id="purKpiItc">—</div></div>
+        <div class="kpi-card green"><div class="kpi-icon green"><i class="ti ti-check"></i></div><div class="kpi-label">Bills Received</div><div class="kpi-value" id="purKpiReceived">0</div></div>
+        <div class="kpi-card amber"><div class="kpi-icon amber"><i class="ti ti-clock"></i></div><div class="kpi-label">Payables Outstanding</div><div class="kpi-value" id="purKpiOutstanding">—</div></div>
+      </div>
+      <div class="action-row">
+        <div class="filter-row">
+          <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" type="text" placeholder="Search vendor / bill no…"></div>
+          <select class="select-sm"><option>All Vendors</option><option>Tech Distributors Pvt Ltd</option><option>Global Supply Co.</option></select>
+          <select class="select-sm"><option>All Status</option><option>Pending</option><option>Paid</option><option>Partial</option></select>
+        </div>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead><tr><th>Bill No.</th><th>Vendor</th><th>Vendor Invoice No.</th><th>Date</th><th>Amount</th><th>Outstanding</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="purchaseInvoicesTbody">
+            <tr><td colspan="8" style="text-align:center;color:var(--brand-muted);padding:24px">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ESTIMATES -->
+    <div id="sec-estimates" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Estimates & Quotations</div><div class="page-sub">One-click conversion to sale invoice</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-download"></i> Export</button>
+          <button class="btn btn-primary"><i class="ti ti-plus"></i> New Estimate</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="tabs" style="padding:0 20px">
+          <div class="tab active" onclick="switchTab(this,'etab-all')">All (8)</div>
+          <div class="tab" onclick="switchTab(this,'etab-sent')">Sent (3)</div>
+          <div class="tab" onclick="switchTab(this,'etab-accepted')">Accepted (2)</div>
+          <div class="tab" onclick="switchTab(this,'etab-expired')">Expired (1)</div>
+        </div>
+        <div id="etab-all" class="tab-page active" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Estimate #</th><th>Party</th><th>Date</th><th>Valid Until</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">EST-2026-012</td>
+                <td><div class="party-cell"><div class="party-avatar">SK</div><div class="party-name">SkyTech Pvt Ltd</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">08 Jun 2026</td>
+                <td style="font-size:12px;color:var(--brand-muted)">22 Jun 2026</td>
+                <td class="amount amount-sm">₹2,45,000</td>
+                <td><span class="status-badge badge-sent">Sent</span></td>
+                <td><div style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11px" title="View"><i class="ti ti-eye"></i></button>
+                  <button class="btn btn-primary" style="padding:4px 10px;font-size:11px" title="Convert to Invoice"><i class="ti ti-file-invoice"></i> Convert</button>
+                </div></td>
+              </tr>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">EST-2026-011</td>
+                <td><div class="party-cell"><div class="party-avatar">BM</div><div class="party-name">Blue Moon Traders</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">05 Jun 2026</td>
+                <td style="font-size:12px;color:var(--brand-success)">19 Jun 2026</td>
+                <td class="amount amount-sm">₹88,500</td>
+                <td><span class="status-badge badge-paid">Accepted</span></td>
+                <td><div style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button>
+                  <button class="btn btn-primary" style="padding:4px 10px;font-size:11px"><i class="ti ti-file-invoice"></i> Convert</button>
+                </div></td>
+              </tr>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">EST-2026-010</td>
+                <td><div class="party-cell"><div class="party-avatar">AR</div><div class="party-name">Arjun Retail Co.</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">28 May 2026</td>
+                <td style="font-size:12px;color:var(--brand-danger)">11 Jun 2026</td>
+                <td class="amount amount-sm">₹32,000</td>
+                <td><span class="status-badge badge-draft">Draft</span></td>
+                <td><div style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-edit"></i></button>
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-send"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="etab-sent" class="tab-page" style="padding:24px;text-align:center;color:var(--brand-muted)"><p>Showing sent estimates awaiting customer response.</p></div>
+        <div id="etab-accepted" class="tab-page" style="padding:24px;text-align:center;color:var(--brand-muted)"><p>Accepted estimates ready to convert to invoices.</p></div>
+        <div id="etab-expired" class="tab-page" style="padding:24px;text-align:center;color:var(--brand-muted)"><p>Expired estimates — validity date has passed.</p></div>
+      </div>
+      <div style="background:rgba(6,182,212,0.07);border:1px solid rgba(6,182,212,0.2);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--brand-cyan)">
+        <i class="ti ti-info-circle" style="margin-right:8px"></i>
+        <strong>One-click conversion:</strong> Clicking <em>Convert</em> creates a Sale Invoice from the estimate, links the estimate ID, and pre-fills all items, GST, and party details. The estimate status changes to <em>Converted</em>.
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="sec-orders" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Order Management</div><div class="page-sub">Sale orders · Purchase orders · Fulfilment tracking</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-plus"></i> New Purchase Order</button>
+          <button class="btn btn-primary"><i class="ti ti-plus"></i> New Sale Order</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="tabs" style="padding:0 20px">
+          <div class="tab active" onclick="switchTab(this,'otab-sale')">Sale Orders (5)</div>
+          <div class="tab" onclick="switchTab(this,'otab-purchase')">Purchase Orders (3)</div>
+        </div>
+        <div id="otab-sale" class="tab-page active" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Order #</th><th>Customer</th><th>Order Date</th><th>Delivery Date</th><th>Amount</th><th>Fulfilment</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">SO-2026-018</td>
+                <td><div class="party-cell"><div class="party-avatar">SK</div><div class="party-name">SkyTech Pvt Ltd</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">09 Jun 2026</td>
+                <td style="font-size:12px;color:var(--brand-muted)">16 Jun 2026</td>
+                <td class="amount amount-sm">₹2,45,000</td>
+                <td>
+                  <div style="font-size:11px;color:var(--brand-muted);margin-bottom:4px">0% fulfilled</div>
+                  <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:0%;background:var(--brand-purple)"></div></div>
+                </td>
+                <td><span class="status-badge badge-sent">Open</span></td>
+                <td><div style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button>
+                  <button class="btn btn-primary" style="padding:4px 10px;font-size:11px"><i class="ti ti-file-invoice"></i> Invoice</button>
+                </div></td>
+              </tr>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">SO-2026-017</td>
+                <td><div class="party-cell"><div class="party-avatar">MN</div><div class="party-name">Maya Novelties</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">03 Jun 2026</td>
+                <td style="font-size:12px;color:var(--brand-muted)">10 Jun 2026</td>
+                <td class="amount amount-sm">₹18,000</td>
+                <td>
+                  <div style="font-size:11px;color:var(--brand-warning);margin-bottom:4px">50% fulfilled</div>
+                  <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:50%;background:var(--brand-warning)"></div></div>
+                </td>
+                <td><span class="status-badge badge-partial">Partial</span></td>
+                <td><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button></td>
+              </tr>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">SO-2026-016</td>
+                <td><div class="party-cell"><div class="party-avatar">AR</div><div class="party-name">Arjun Retail Co.</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">28 May 2026</td>
+                <td style="font-size:12px;color:var(--brand-muted)">04 Jun 2026</td>
+                <td class="amount amount-sm">₹42,360</td>
+                <td>
+                  <div style="font-size:11px;color:var(--brand-success);margin-bottom:4px">100% fulfilled</div>
+                  <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:100%;background:var(--brand-success)"></div></div>
+                </td>
+                <td><span class="status-badge badge-paid">Fulfilled</span></td>
+                <td><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="otab-purchase" class="tab-page" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>PO #</th><th>Vendor</th><th>Order Date</th><th>Expected</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">PO-2026-007</td>
+                <td><div class="party-cell"><div class="party-avatar" style="color:var(--brand-cyan)">TD</div><div class="party-name">Tech Distributors Pvt Ltd</div></div></td>
+                <td style="font-size:12px;color:var(--brand-muted)">08 Jun 2026</td>
+                <td style="font-size:12px;color:var(--brand-muted)">15 Jun 2026</td>
+                <td class="amount amount-sm">₹4,20,000</td>
+                <td><span class="status-badge badge-sent">Open</span></td>
+                <td><button class="btn btn-outline" style="padding:4px 8px;font-size:11px"><i class="ti ti-eye"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WAREHOUSES -->
+    <div id="sec-warehouses" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Warehouses & Godowns</div><div class="page-sub">Stock locations · Multi-warehouse management</div></div>
+        <button class="btn btn-primary"><i class="ti ti-plus"></i> Add Warehouse</button>
+      </div>
+      <div class="three-col" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="kpi-icon purple" style="margin:0;width:34px;height:34px"><i class="ti ti-building-warehouse"></i></div>
+              <div><div class="card-title">Main Godown</div><div style="font-size:11px;color:var(--brand-muted)">Anna Salai, Chennai</div></div>
+            </div>
+            <span class="chip chip-green">Default</span>
+          </div>
+          <div class="card-body">
+            <div class="tax-row"><span style="color:var(--brand-muted)">Total Items</span><span class="amount amount-sm">184</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Stock Value</span><span class="amount amount-sm">₹32,40,000</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Low Stock Alerts</span><span class="amount amount-sm amount-red">5 items</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-outline" style="flex:1;justify-content:center;font-size:12px"><i class="ti ti-edit"></i> Edit</button>
+              <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:12px" onclick="showSection('inventory')"><i class="ti ti-packages"></i> View Stock</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="kpi-icon cyan" style="margin:0;width:34px;height:34px"><i class="ti ti-building-warehouse"></i></div>
+              <div><div class="card-title">North Store</div><div style="font-size:11px;color:var(--brand-muted)">Aminjikarai, Chennai</div></div>
+            </div>
+            <span class="chip chip-purple">Active</span>
+          </div>
+          <div class="card-body">
+            <div class="tax-row"><span style="color:var(--brand-muted)">Total Items</span><span class="amount amount-sm">72</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Stock Value</span><span class="amount amount-sm">₹11,80,000</span></div>
+            <div class="tax-row"><span style="color:var(--brand-muted)">Low Stock Alerts</span><span class="amount amount-sm amount-red">2 items</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-outline" style="flex:1;justify-content:center;font-size:12px"><i class="ti ti-edit"></i> Edit</button>
+              <button class="btn btn-outline" style="flex:1;justify-content:center;font-size:12px"><i class="ti ti-arrows-exchange"></i> Transfer</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border:1.5px dashed var(--brand-border2);background:transparent;display:flex;align-items:center;justify-content:center;min-height:160px;cursor:pointer" onclick="alert('Add Warehouse form coming in Phase 3')">
+          <div style="text-align:center;color:var(--brand-muted)">
+            <i class="ti ti-plus" style="font-size:28px;display:block;margin-bottom:8px;color:var(--brand-purple-light)"></i>
+            <div style="font-size:13px;font-weight:500;color:var(--brand-text)">Add Warehouse</div>
+            <div style="font-size:11px;margin-top:4px">Set up a new godown or store location</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><i class="ti ti-arrows-exchange" style="font-size:15px;margin-right:7px;color:var(--brand-cyan)"></i>Recent Stock Transfers</div></div>
+        <table class="data-table">
+          <thead><tr><th>Reference</th><th>Item</th><th>From</th><th>To</th><th>Qty</th><th>Date</th><th>By</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--brand-cyan)">TXF-2026-009</td><td><div class="party-name">Laptop Stand Pro</div></td><td style="font-size:12px;color:var(--brand-muted)">Main Godown</td><td style="font-size:12px;color:var(--brand-muted)">North Store</td><td class="amount amount-sm">20 Nos</td><td style="font-size:12px;color:var(--brand-muted)">07 Jun 2026</td><td style="font-size:12px;color:var(--brand-muted)">admin@main</td></tr>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--brand-cyan)">TXF-2026-008</td><td><div class="party-name">Mechanical Keyboard</div></td><td style="font-size:12px;color:var(--brand-muted)">North Store</td><td style="font-size:12px;color:var(--brand-muted)">Main Godown</td><td class="amount amount-sm">10 Nos</td><td style="font-size:12px;color:var(--brand-muted)">02 Jun 2026</td><td style="font-size:12px;color:var(--brand-muted)">inventory@main</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PARTY LEDGER -->
+    <div id="sec-ledger" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Party Ledger</div><div class="page-sub">Running account · Ageing analysis · Statement sharing</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-file-text"></i> Account Statement</button>
+          <button class="btn btn-cyan"><i class="ti ti-brand-whatsapp"></i> Share via WhatsApp</button>
+        </div>
+      </div>
+      <div class="two-col" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Select Party</div></div>
+          <div class="card-body">
+            <div class="search-wrap" style="margin-bottom:12px"><i class="ti ti-search"></i><input class="search-input" type="text" placeholder="Search party name…" style="width:100%"></div>
+            <div id="ledgerPartyList">
+              <div style="padding:9px 12px;border-radius:8px;background:var(--brand-purple-glow);border:1px solid var(--brand-border2);margin-bottom:6px;cursor:pointer">
+                <div style="font-size:13px;font-weight:500">SkyTech Pvt Ltd</div>
+                <div style="font-size:11px;color:var(--brand-danger)">Outstanding: ₹1,20,500 <span style="color:var(--brand-muted)">· Inter-state</span></div>
+              </div>
+              <div style="padding:9px 12px;border-radius:8px;border:1px solid var(--brand-border);margin-bottom:6px;cursor:pointer" onmouseover="this.style.borderColor='var(--brand-border2)'" onmouseout="this.style.borderColor='var(--brand-border)'">
+                <div style="font-size:13px;font-weight:500">Maya Novelties</div>
+                <div style="font-size:11px;color:var(--brand-warning)">Outstanding: ₹9,000</div>
+              </div>
+              <div style="padding:9px 12px;border-radius:8px;border:1px solid var(--brand-border);margin-bottom:6px;cursor:pointer" onmouseover="this.style.borderColor='var(--brand-border2)'" onmouseout="this.style.borderColor='var(--brand-border)'">
+                <div style="font-size:13px;font-weight:500">Blue Moon Traders</div>
+                <div style="font-size:11px;color:var(--brand-warning)">Outstanding: ₹65,200</div>
+              </div>
+              <div style="padding:9px 12px;border-radius:8px;border:1px solid var(--brand-border);cursor:pointer" onmouseover="this.style.borderColor='var(--brand-border2)'" onmouseout="this.style.borderColor='var(--brand-border)'">
+                <div style="font-size:13px;font-weight:500">Arjun Retail Co.</div>
+                <div style="font-size:11px;color:var(--brand-success)">Settled — ₹0 outstanding</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+            <div class="kpi-card red"><div class="kpi-icon red"><i class="ti ti-clock"></i></div><div class="kpi-label">Outstanding</div><div class="kpi-value">₹1,20,500</div></div>
+            <div class="kpi-card green"><div class="kpi-icon green"><i class="ti ti-check"></i></div><div class="kpi-label">Total Paid</div><div class="kpi-value">₹0</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ageing — SkyTech Pvt Ltd</div></div>
+            <div class="card-body">
+              <div class="ageing-row"><div class="ageing-label">0–30 days</div><div class="ageing-bar-wrap"><div class="ageing-bar" style="width:100%;background:var(--brand-danger)"></div></div><div class="ageing-val amount-sm amount-red">₹1,20,500</div></div>
+              <div class="ageing-row"><div class="ageing-label">31–60 days</div><div class="ageing-bar-wrap"><div class="ageing-bar" style="width:0%"></div></div><div class="ageing-val amount-sm" style="color:var(--brand-muted)">₹0</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Ledger — SkyTech Pvt Ltd</div><div style="font-size:12px;color:var(--brand-muted)">Apr 2026 – Jun 2026</div></div>
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Particulars</th><th>Ref. No.</th><th>Debit (₹)</th><th>Credit (₹)</th><th>Balance (₹)</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:12px;color:var(--brand-muted)">01 Apr 2026</td><td style="font-size:13px">Opening Balance</td><td style="font-family:monospace;font-size:11px;color:var(--brand-muted)">—</td><td class="amount amount-sm amount-red">₹0</td><td class="amount amount-sm amount-green">—</td><td class="amount amount-sm">₹0 Dr</td></tr>
+            <tr><td style="font-size:12px;color:var(--brand-muted)">07 Jun 2026</td><td style="font-size:13px">Sale Invoice <span style="color:var(--brand-cyan)">INV-2026-087</span></td><td style="font-family:monospace;font-size:11px;color:var(--brand-cyan)">INV-2026-087</td><td class="amount amount-sm amount-red">₹1,20,500</td><td class="amount amount-sm amount-green">—</td><td class="amount amount-sm amount-red">₹1,20,500 Dr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div id="sec-payments" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Payments</div><div class="page-sub">Receipts & disbursements · All modes</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-download"></i> Export</button>
+          <button class="btn btn-primary" id="btnRecordPayment"><i class="ti ti-plus"></i> Record Payment</button>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:20px">
+        <div class="kpi-card green"><div class="kpi-icon green"><i class="ti ti-arrow-down-circle"></i></div><div class="kpi-label">Received (Month)</div><div class="kpi-value">₹12,84,500</div><div class="kpi-trend up">+18% vs last month</div></div>
+        <div class="kpi-card red"><div class="kpi-icon red"><i class="ti ti-arrow-up-circle"></i></div><div class="kpi-label">Paid Out (Month)</div><div class="kpi-value">₹8,20,400</div></div>
+        <div class="kpi-card cyan"><div class="kpi-icon cyan"><i class="ti ti-currency-rupee"></i></div><div class="kpi-label">Net Cash Flow</div><div class="kpi-value">₹4,64,100</div><div class="kpi-trend up">Positive</div></div>
+        <div class="kpi-card amber"><div class="kpi-icon amber"><i class="ti ti-clock"></i></div><div class="kpi-label">Pending Cheques</div><div class="kpi-value">2 Cheques</div></div>
+      </div>
+      <div class="card">
+        <div class="tabs" style="padding:0 20px">
+          <div class="tab active" onclick="switchTab(this,'paytab-in')">Receipts (Payments In)</div>
+          <div class="tab" onclick="switchTab(this,'paytab-out')">Disbursements (Payments Out)</div>
+        </div>
+        <div id="paytab-in" class="tab-page active" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Receipt #</th><th>Party</th><th>Date</th><th>Amount</th><th>Mode</th><th>Linked Invoice</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">RCP-2026-089</td><td><div class="party-cell"><div class="party-avatar">AR</div><div class="party-name">Arjun Retail Co.</div></div></td><td style="font-size:12px;color:var(--brand-muted)">10 Jun 2026</td><td class="amount amount-sm amount-green">₹42,360</td><td><span class="chip chip-cyan" style="font-size:10px"><i class="ti ti-device-mobile" style="font-size:10px"></i> UPI</span></td><td style="font-family:monospace;font-size:11px;color:var(--brand-cyan)">INV-2026-089</td><td><span class="status-badge badge-paid">Completed</span></td></tr>
+              <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">RCP-2026-088</td><td><div class="party-cell"><div class="party-avatar">MN</div><div class="party-name">Maya Novelties</div></div></td><td style="font-size:12px;color:var(--brand-muted)">09 Jun 2026</td><td class="amount amount-sm amount-green">₹9,000</td><td><span class="chip chip-purple" style="font-size:10px"><i class="ti ti-building-bank" style="font-size:10px"></i> NEFT</span></td><td style="font-family:monospace;font-size:11px;color:var(--brand-cyan)">INV-2026-088</td><td><span class="status-badge badge-paid">Completed</span></td></tr>
+              <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">RCP-2026-087</td><td><div class="party-cell"><div class="party-avatar">BM</div><div class="party-name">Blue Moon Traders</div></div></td><td style="font-size:12px;color:var(--brand-muted)">06 Jun 2026</td><td class="amount amount-sm amount-green">₹32,600</td><td><span class="chip chip-green" style="font-size:10px"><i class="ti ti-cash" style="font-size:10px"></i> Cash</span></td><td style="font-family:monospace;font-size:11px;color:var(--brand-cyan)">INV-2026-084</td><td><span class="status-badge badge-paid">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="paytab-out" class="tab-page" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Payment #</th><th>Vendor</th><th>Date</th><th>Amount</th><th>Mode</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--brand-cyan);font-family:monospace;font-size:12px">PAY-2026-041</td><td><div class="party-cell"><div class="party-avatar" style="color:var(--brand-cyan)">TD</div><div class="party-name">Tech Distributors Pvt Ltd</div></div></td><td style="font-size:12px;color:var(--brand-muted)">05 Jun 2026</td><td class="amount amount-sm amount-red">₹3,54,000</td><td><span class="chip chip-purple" style="font-size:10px">RTGS</span></td><td><span class="status-badge badge-paid">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="background:rgba(124,58,237,0.07);border:1px solid var(--brand-border);border-radius:10px;padding:16px 20px;margin-top:16px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:10px;color:var(--brand-purple-light)"><i class="ti ti-qrcode" style="margin-right:6px"></i>UPI Collection</div>
+        <div style="font-size:12px;color:var(--brand-muted);margin-bottom:10px">Your UPI ID for this branch: <span style="color:var(--brand-cyan);font-family:monospace">digitekera.main@hdfc</span> — Embed QR code in invoice PDFs for instant collection.</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline" style="font-size:12px"><i class="ti ti-qrcode"></i> Download QR</button>
+          <button class="btn btn-outline" style="font-size:12px"><i class="ti ti-settings"></i> Configure</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPENSES -->
+    <div id="sec-expenses" class="section">
+      <div class="page-header">
+        <div><div class="page-title">Expenses</div><div class="page-sub">Business expenses · GST · ITC tracking</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline"><i class="ti ti-download"></i> Export</button>
+          <button class="btn btn-primary"><i class="ti ti-plus"></i> Add Expense</button>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:20px">
+        <div class="kpi-card red"><div class="kpi-icon red"><i class="ti ti-home"></i></div><div class="kpi-label">Rent</div><div class="kpi-value">₹1,20,000</div></div>
+        <div class="kpi-card amber"><div class="kpi-icon amber"><i class="ti ti-users"></i></div><div class="kpi-label">Salaries</div><div class="kpi-value">₹4,50,000</div></div>
+        <div class="kpi-card blue"><div class="kpi-icon blue"><i class="ti ti-truck"></i></div><div class="kpi-label">Transport</div><div class="kpi-value">₹28,400</div></div>
+        <div class="kpi-card purple"><div class="kpi-icon purple"><i class="ti ti-tool"></i></div><div class="kpi-label">Utilities</div><div class="kpi-value">₹22,000</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Expense Register</div>
+          <div style="display:flex;gap:8px">
+            <select class="select-sm"><option>All Categories</option><option>Rent</option><option>Salaries</option><option>Transport</option><option>Marketing</option><option>Utilities</option></select>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th>Amount</th><th>GST</th><th>ITC</th><th>Mode</th><th>Receipt</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:12px;color:var(--brand-muted)">01 Jun 2026</td><td><span class="chip chip-purple" style="font-size:10px">Rent</span></td><td><div class="party-name" style="font-size:13px">Chennai Properties</div></td><td class="amount amount-sm amount-red">₹1,20,000</td><td style="font-size:12px;color:var(--brand-muted)">18% (₹21,600)</td><td><span class="status-badge badge-sent" style="font-size:10px">Eligible</span></td><td style="font-size:12px;color:var(--brand-muted)">Bank</td><td><i class="ti ti-paperclip" style="color:var(--brand-cyan);cursor:pointer"></i></td></tr>
+            <tr><td style="font-size:12px;color:var(--brand-muted)">01 Jun 2026</td><td><span class="chip chip-cyan" style="font-size:10px">Salaries</span></td><td style="font-size:13px;color:var(--brand-muted)">Staff (8 employees)</td><td class="amount amount-sm amount-red">₹4,50,000</td><td style="font-size:12px;color:var(--brand-muted)">Nil</td><td><span class="status-badge badge-cancelled" style="font-size:10px">N/A</span></td><td style="font-size:12px;color:var(--brand-muted)">Bank</td><td><i class="ti ti-paperclip" style="color:var(--brand-muted)"></i></td></tr>
+            <tr><td style="font-size:12px;color:var(--brand-muted)">05 Jun 2026</td><td><span class="chip" style="font-size:10px;background:rgba(59,130,246,0.1);color:var(--brand-info);border-color:rgba(59,130,246,0.25)">Transport</span></td><td><div class="party-name" style="font-size:13px">Chennai Courier Services</div></td><td class="amount amount-sm amount-red">₹12,400</td><td style="font-size:12px;color:var(--brand-muted)">18% (₹2,232)</td><td><span class="status-badge badge-sent" style="font-size:10px">Eligible</span></td><td style="font-size:12px;color:var(--brand-muted)">UPI</td><td><i class="ti ti-paperclip" style="color:var(--brand-cyan);cursor:pointer"></i></td></tr>
+            <tr><td style="font-size:12px;color:var(--brand-muted)">08 Jun 2026</td><td><span class="chip" style="font-size:10px;background:rgba(245,158,11,0.1);color:var(--brand-warning);border-color:rgba(245,158,11,0.25)">Marketing</span></td><td><div class="party-name" style="font-size:13px">DigiTekEra Solutions</div></td><td class="amount amount-sm amount-red">₹28,000</td><td style="font-size:12px;color:var(--brand-muted)">18% (₹5,040)</td><td><span class="status-badge badge-sent" style="font-size:10px">Eligible</span></td><td style="font-size:12px;color:var(--brand-muted)">Bank</td><td><i class="ti ti-paperclip" style="color:var(--brand-cyan);cursor:pointer"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end page-content -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text" style="font-family:'Space Grotesk',sans-serif;font-size:22px;background:linear-gradient(90deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:10px">DigiTekEra</span>
+        <p>A production-ready Billing &amp; Accounting Platform for Indian SMEs by DigiTekEra Solutions Pvt Ltd. GST-compliant, multi-branch, offline-first — built for the way Indian businesses actually work.</p>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <span class="chip chip-purple"><i class="ti ti-shield-check" style="font-size:10px"></i> GST Compliant</span>
+          <span class="chip chip-cyan"><i class="ti ti-device-mobile" style="font-size:10px"></i> Offline-First</span>
+          <span class="chip chip-green"><i class="ti ti-building-bank" style="font-size:10px"></i> Multi-Branch</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">Sale Invoices</a></li>
+          <li><a href="#">Purchase Invoices</a></li>
+          <li><a href="#">GST Reports</a></li>
+          <li><a href="#">Inventory</a></li>
+          <li><a href="#">Finance & P&L</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>GST Compliance</h4>
+        <ul>
+          <li><a href="#">GSTR-1 Filing</a></li>
+          <li><a href="#">GSTR-3B</a></li>
+          <li><a href="#">E-Invoice (IRN)</a></li>
+          <li><a href="#">E-Way Bills</a></li>
+          <li><a href="#">ITC Reconciliation</a></li>
+          <li><a href="#">TDS / TCS</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Roadmap</a></li>
+          <li><a href="#">Release Notes</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:rgba(124,58,237,0.07);border:1px solid var(--brand-border);border-radius:12px;padding:18px 22px;margin-bottom:24px">
+      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-muted2);margin-bottom:8px;font-weight:600">About</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(90deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px">DigiTekEra Solutions Pvt Ltd</div>
+          <div style="font-size:12px;color:var(--brand-muted);font-style:italic">Go Digital To Grow</div>
+        </div>
+        <div style="flex:2;min-width:280px">
+          <div style="font-size:11px;color:var(--brand-muted);line-height:1.7;margin-bottom:10px">Empowering businesses with integrated digital, technology, and management solutions since 2023. Digital Marketing · IT Solutions · Social Media · EduTech · HR Services · Corporate Events.</div>
+          <div class="footer-contact">
+            <span><i class="ti ti-map-pin"></i> Chennai, Tamil Nadu, India</span>
+            <span><i class="ti ti-world"></i> <a href="https://digitekera.com" style="color:var(--brand-cyan)" target="_blank">digitekera.com</a></span>
+            <span><i class="ti ti-mail"></i> <a href="mailto:info@digitekera.com" style="color:var(--brand-cyan)">info@digitekera.com</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 DigiTekEra · Built for Indian SMEs · Version 1.0 · <span style="color:var(--brand-purple-light)">SRS v1.0 Compliant</span></div>
+      <div class="footer-powered">Made with <span style="color:var(--brand-danger);margin:0 3px">♥</span> by <a href="https://digitekera.com" target="_blank">DigiTekEra Solutions Pvt Ltd</a></div>
+      <div style="display:flex;gap:16px">
+        <a href="#" style="font-size:12px;color:var(--brand-muted)">Privacy</a>
+        <a href="#" style="font-size:12px;color:var(--brand-muted)">Terms</a>
+        <a href="#" style="font-size:12px;color:var(--brand-muted)">Security</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- end main-content -->
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+<script>
+// ============================================================
+// AUTH GUARD + USER CHIP POPULATION
+// SRS: "Prevent direct URL access without authentication"
+// ============================================================
+if (!BillEra.requireAuth()) {
+  // requireAuth() already redirected to login.html
+  throw new Error('Not authenticated — redirecting to login');
+}
+
+// If a Customer Portal user somehow lands here, send them to their portal
+if (BillEra.isCustomerPortalUser()) {
+  window.location.href = 'client.html';
+  throw new Error('Customer portal user — redirecting to client.html');
+}
+
+(function populateUserChip() {
+  const user = BillEra.getUser();
+  if (!user) return;
+
+  const initials = (user.fullName || user.email || '?')
+    .split(' ')
+    .map(w => w[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('userFullName').textContent = user.fullName || user.email;
+
+  const roleLabels = {
+    super_admin: 'Super Admin · All branches',
+    admin: 'Admin',
+    branch_admin: 'Branch Manager',
+    accountant: 'Accountant',
+    sales_staff: 'Sales Executive',
+    inventory_manager: 'Inventory Manager',
+    viewer: 'Viewer (Read-only)'
+  };
+  const primaryRole = (user.roles || [])[0];
+  document.getElementById('userRoleLabel').textContent = roleLabels[primaryRole] || primaryRole || '';
+})();
+
+document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+  e.preventDefault();
+  if (!confirm('Log out of DigiTekEra?')) return;
+  await BillEra.logout();
+  window.location.href = 'login.html';
+});
+</script>
+<script>
+const sectionTitles = {
+  dashboard: 'Dashboard',
+  setup: 'Business Setup',
+  invoices: 'Sale Invoices',
+  purchase: 'Purchase Invoices',
+  create_invoice: 'New Sale Invoice',
+  estimates: 'Estimates & Quotations',
+  orders: 'Orders',
+  inventory: 'Items & Stock',
+  warehouses: 'Warehouses',
+  parties: 'Customers & Vendors',
+  ledger: 'Party Ledger',
+  payments: 'Payments',
+  expenses: 'Expenses',
+  finance: 'Finance Reports',
+  gst: 'GST & Compliance',
+  roles: 'Roles & Permissions',
+  audit: 'Audit Logs'
+};
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if (sec) sec.classList.add('active');
+  document.getElementById('topbarTitle').textContent = sectionTitles[id] || id;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+      n.classList.add('active');
+    }
+  });
+  window.scrollTo(0, 0);
+}
+
+function switchTab(tabEl, targetId) {
+  const parent = tabEl.closest('.card');
+  parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  tabEl.classList.add('active');
+  const target = document.getElementById(targetId);
+  if (target) target.classList.add('active');
+}
+</script>
+<!-- ============================================================
+     BILLERA MODALS — Add Item / Add Party
+     ============================================================ -->
+<style>
+  .be-modal-backdrop{position:fixed;inset:0;background:rgba(8,10,20,0.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:1000}
+  .be-modal-backdrop.open{display:flex}
+  .be-modal{background:var(--brand-card);border:1px solid var(--brand-border);border-radius:16px;width:520px;max-width:92vw;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+  .be-modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--brand-border)}
+  .be-modal-title{font-size:16px;font-weight:600;color:var(--brand-text)}
+  .be-modal-close{cursor:pointer;color:var(--brand-muted);font-size:20px;line-height:1;background:none;border:none}
+  .be-modal-body{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+  .be-modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 22px;border-top:1px solid var(--brand-border)}
+  .be-field{display:flex;flex-direction:column;gap:6px}
+  .be-field label{font-size:12px;color:var(--brand-muted)}
+  .be-field .form-input{width:100%}
+  .be-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .be-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .be-error{color:var(--brand-danger,#ef4444);font-size:12px;min-height:14px}
+</style>
+
+<!-- ADD ITEM MODAL -->
+<div class="be-modal-backdrop" id="modalAddItem">
+  <div class="be-modal">
+    <div class="be-modal-header">
+      <div class="be-modal-title">Add Item</div>
+      <button class="be-modal-close" onclick="BillEraApp.closeModal('modalAddItem')">&times;</button>
+    </div>
+    <div class="be-modal-body">
+      <div class="be-row">
+        <div class="be-field"><label>Item Name *</label><input class="form-input" id="itemName" placeholder="e.g. Laptop Stand Pro"></div>
+        <div class="be-field"><label>SKU *</label><input class="form-input" id="itemSku" placeholder="e.g. LS-001"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>HSN/SAC Code</label><input class="form-input" id="itemHsn" placeholder="e.g. 73269099"></div>
+        <div class="be-field"><label>GST Rate (%)</label><input class="form-input" id="itemGst" type="number" step="0.01" placeholder="18"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field">
+          <label>Category *</label>
+          <select class="form-input" id="itemCategory" onchange="BillEraApp.handleCategoryChange()">
+            <option value="">— Select Category —</option>
+            <option value="__new__">+ New Category…</option>
+          </select>
+        </div>
+        <div class="be-field" id="newCategoryWrap" style="display:none">
+          <label>New Category Name</label>
+          <input class="form-input" id="newCategoryName" placeholder="e.g. Electronics">
+        </div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>Unit</label><input class="form-input" id="itemUnit" placeholder="Nos"></div>
+        <div class="be-field"><label>Item Type</label>
+          <select class="form-input" id="itemType"><option value="product">Product</option><option value="service">Service</option></select>
+        </div>
+      </div>
+      <div class="be-row3">
+        <div class="be-field"><label>Sale Price (₹) *</label><input class="form-input" id="itemSalePrice" type="number" step="0.01" placeholder="0.00"></div>
+        <div class="be-field"><label>Purchase Price (₹)</label><input class="form-input" id="itemPurchasePrice" type="number" step="0.01" placeholder="0.00"></div>
+        <div class="be-field"><label>MRP (₹)</label><input class="form-input" id="itemMrp" type="number" step="0.01" placeholder="0.00"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>Opening Stock</label><input class="form-input" id="itemOpeningStock" type="number" step="0.01" placeholder="0"></div>
+        <div class="be-field"><label>Reorder Level</label><input class="form-input" id="itemReorderLevel" type="number" step="0.01" placeholder="0"></div>
+      </div>
+      <div class="be-error" id="itemFormError"></div>
+    </div>
+    <div class="be-modal-footer">
+      <button class="btn btn-outline" onclick="BillEraApp.closeModal('modalAddItem')">Cancel</button>
+      <button class="btn btn-primary" id="btnSubmitItem"><i class="ti ti-plus"></i> Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PARTY MODAL -->
+<div class="be-modal-backdrop" id="modalAddParty">
+  <div class="be-modal">
+    <div class="be-modal-header">
+      <div class="be-modal-title">Add Party</div>
+      <button class="be-modal-close" onclick="BillEraApp.closeModal('modalAddParty')">&times;</button>
+    </div>
+    <div class="be-modal-body">
+      <div class="be-row">
+        <div class="be-field"><label>Party Name *</label><input class="form-input" id="partyName" placeholder="e.g. Arjun Retail Co."></div>
+        <div class="be-field"><label>Party Type</label>
+          <select class="form-input" id="partyType"><option value="customer">Customer</option><option value="vendor">Vendor</option></select>
+        </div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>Mobile</label><input class="form-input" id="partyMobile" placeholder="e.g. 9876543210"></div>
+        <div class="be-field"><label>Email</label><input class="form-input" id="partyEmail" type="email" placeholder="e.g. contact@company.com"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>GSTIN</label><input class="form-input" id="partyGstin" placeholder="e.g. 33AAPCA1234C1Z5"></div>
+        <div class="be-field"><label>PAN</label><input class="form-input" id="partyPan" placeholder="e.g. AAPCA1234C"></div>
+      </div>
+      <div class="be-field"><label>Billing Address</label><input class="form-input" id="partyBillingAddress" placeholder="Street, City, State, PIN"></div>
+      <div class="be-row">
+        <div class="be-field"><label>State Code</label><input class="form-input" id="partyStateCode" placeholder="e.g. 33"></div>
+        <div class="be-field"><label>Credit Limit (₹)</label><input class="form-input" id="partyCreditLimit" type="number" step="0.01" placeholder="0.00"></div>
+      </div>
+      <div class="be-error" id="partyFormError"></div>
+    </div>
+    <div class="be-modal-footer">
+      <button class="btn btn-outline" onclick="BillEraApp.closeModal('modalAddParty')">Cancel</button>
+      <button class="btn btn-primary" id="btnSubmitParty"><i class="ti ti-plus"></i> Save Party</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECORD PAYMENT MODAL -->
+<div class="be-modal-backdrop" id="modalRecordPayment">
+  <div class="be-modal" style="width:600px">
+    <div class="be-modal-header">
+      <div class="be-modal-title">Record Payment</div>
+      <button class="be-modal-close" onclick="BillEraApp.closeModal('modalRecordPayment')">&times;</button>
+    </div>
+    <div class="be-modal-body">
+      <div class="be-row">
+        <div class="be-field">
+          <label>Customer *</label>
+          <select class="form-input" id="payPartySelect" onchange="BillEraApp.handlePaymentPartyChange()">
+            <option value="">— Select Customer —</option>
+          </select>
+        </div>
+        <div class="be-field"><label>Payment Date *</label><input class="form-input" type="date" id="payDate"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>Amount Received (₹) *</label><input class="form-input" type="number" step="0.01" id="payAmount" placeholder="0.00"></div>
+        <div class="be-field">
+          <label>Payment Mode *</label>
+          <select class="form-input" id="payMode" onchange="BillEraApp.handlePaymentModeChange()">
+            <option value="cash">Cash</option>
+            <option value="upi">UPI</option>
+            <option value="bank_transfer">Bank Transfer (NEFT/RTGS)</option>
+            <option value="cheque">Cheque</option>
+            <option value="card">Card</option>
+          </select>
+        </div>
+      </div>
+      <div class="be-row" id="payChequeFields" style="display:none">
+        <div class="be-field"><label>Cheque No.</label><input class="form-input" id="payChequeNo" placeholder="e.g. 000123"></div>
+        <div class="be-field"><label>Cheque Date</label><input class="form-input" type="date" id="payChequeDate"></div>
+      </div>
+      <div class="be-field">
+        <label>Outstanding Invoices — allocate this payment</label>
+        <div id="payInvoiceList" style="border:1px solid var(--brand-border);border-radius:8px;padding:10px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px">
+          <div style="color:var(--brand-muted);font-size:12px;text-align:center;padding:10px">Select a customer to see their outstanding invoices.</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--brand-muted);margin-top:6px">
+          <span>Allocated: <span id="payAllocatedTotal" style="color:var(--brand-text)">₹0</span></span>
+          <span>Unallocated: <span id="payUnallocatedTotal" style="color:var(--brand-cyan)">₹0</span></span>
+        </div>
+      </div>
+      <div class="be-field"><label>Notes (optional)</label><input class="form-input" id="payNotes" placeholder="e.g. Partial settlement"></div>
+      <div class="be-error" id="paymentFormError"></div>
+    </div>
+    <div class="be-modal-footer">
+      <button class="btn btn-outline" onclick="BillEraApp.closeModal('modalRecordPayment')">Cancel</button>
+      <button class="btn btn-primary" id="btnSubmitPayment"><i class="ti ti-check"></i> Record Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW PURCHASE INVOICE MODAL -->
+<div class="be-modal-backdrop" id="modalNewPurchase">
+  <div class="be-modal" style="width:620px">
+    <div class="be-modal-header">
+      <div class="be-modal-title">New Purchase Invoice</div>
+      <button class="be-modal-close" onclick="BillEraApp.closeModal('modalNewPurchase')">&times;</button>
+    </div>
+    <div class="be-modal-body">
+      <div class="be-row">
+        <div class="be-field">
+          <label>Vendor *</label>
+          <select class="form-input" id="purVendorSelect">
+            <option value="">— Select Vendor —</option>
+          </select>
+        </div>
+        <div class="be-field"><label>Bill Date *</label><input class="form-input" type="date" id="purDate"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field"><label>Vendor's Invoice No.</label><input class="form-input" id="purVendorInvoiceNo" placeholder="e.g. TDPL/2026/1892"></div>
+        <div class="be-field"><label>Due Date</label><input class="form-input" type="date" id="purDueDate"></div>
+      </div>
+      <div class="be-row">
+        <div class="be-field">
+          <label>Place of Supply</label>
+          <select class="form-input" id="purPlaceOfSupply">
+            <option value="33">33 — Tamil Nadu (Intra-state)</option>
+            <option value="27">27 — Maharashtra</option>
+            <option value="07">07 — Delhi</option>
+            <option value="29">29 — Karnataka</option>
+            <option value="36">36 — Telangana</option>
+            <option value="32">32 — Kerala</option>
+          </select>
+        </div>
+        <div class="be-field">
+          <label>Payment Mode</label>
+          <select class="form-input" id="purPaymentMode">
+            <option value="credit">Credit (Payable)</option>
+            <option value="cash">Cash</option>
+            <option value="bank_transfer">Bank Transfer</option>
+            <option value="upi">UPI</option>
+            <option value="cheque">Cheque</option>
+          </select>
+        </div>
+      </div>
+      <div class="be-field">
+        <label>Line Items *</label>
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead>
+            <tr style="background:var(--brand-card2)">
+              <th style="padding:6px 8px;text-align:left;color:var(--brand-muted2);font-weight:500">Item / Description</th>
+              <th style="padding:6px 4px;width:70px;color:var(--brand-muted2);font-weight:500">HSN</th>
+              <th style="padding:6px 4px;width:50px;color:var(--brand-muted2);font-weight:500">Qty</th>
+              <th style="padding:6px 4px;width:45px;color:var(--brand-muted2);font-weight:500">Unit</th>
+              <th style="padding:6px 4px;width:80px;color:var(--brand-muted2);font-weight:500">Rate (₹)</th>
+              <th style="padding:6px 4px;width:45px;color:var(--brand-muted2);font-weight:500">Disc%</th>
+              <th style="padding:6px 4px;width:45px;color:var(--brand-muted2);font-weight:500">GST%</th>
+              <th style="padding:6px 4px;width:20px"></th>
+            </tr>
+          </thead>
+          <tbody id="purLineItems">
+            <tr>
+              <td style="padding:4px"><input class="form-input" style="width:100%" placeholder="Item name…" list="billera-items-datalist"></td>
+              <td style="padding:4px"><input class="form-input" style="width:100%"></td>
+              <td style="padding:4px"><input class="form-input" style="width:100%" type="number" value="1"></td>
+              <td style="padding:4px"><input class="form-input" style="width:100%" value="Nos"></td>
+              <td style="padding:4px"><input class="form-input" style="width:100%" type="number" step="0.01"></td>
+              <td style="padding:4px"><input class="form-input" style="width:100%" type="number" value="0"></td>
+              <td style="padding:4px"><input class="form-input" style="width:100%" type="number" value="18"></td>
+              <td style="padding:4px"></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn btn-outline" style="margin-top:8px;font-size:12px;padding:5px 12px" id="btnAddPurLine"><i class="ti ti-plus"></i> Add Row</button>
+      </div>
+      <div class="be-field"><label>Notes (optional)</label><input class="form-input" id="purNotes" placeholder="e.g. Received at Main Warehouse"></div>
+      <div class="be-error" id="purchaseFormError"></div>
+    </div>
+    <div class="be-modal-footer">
+      <button class="btn btn-outline" onclick="BillEraApp.closeModal('modalNewPurchase')">Cancel</button>
+      <button class="btn btn-primary" id="btnSubmitPurchase"><i class="ti ti-plus"></i> Save Purchase Bill</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
